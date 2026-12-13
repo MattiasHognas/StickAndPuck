@@ -594,12 +594,15 @@ namespace StickAndPuck.App.Core
         ];
 
         /// <summary>Gets the rules the game plays, grouped as the rules page shows them.</summary>
-        public static IReadOnlyList<RuleRow> Shown =>
+        public static IReadOnlyList<RuleRow> Shown()
+        {
+            return
             [
                 .. All.Where(r => r.Plays)
                     .GroupBy(r => r.Group, StringComparer.Ordinal)
                     .SelectMany(g => g),
             ];
+        }
 
         private static RuleRow Flag(
             string key,

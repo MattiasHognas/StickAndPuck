@@ -8,8 +8,10 @@ namespace StickAndPuck.App.Season.DressingRoom
         private readonly List<DressingRoomEntry> lines = [];
 
         /// <summary>Gets the lines, highest priority first.</summary>
-        public IReadOnlyList<DressingRoomEntry> All =>
-            [.. lines.OrderByDescending(l => l.Priority)];
+        public IReadOnlyList<DressingRoomEntry> All()
+        {
+            return [.. lines.OrderByDescending(l => l.Priority)];
+        }
 
         /// <summary>Adds a line.</summary>
         public void Say(DressingRoomEntry line)
