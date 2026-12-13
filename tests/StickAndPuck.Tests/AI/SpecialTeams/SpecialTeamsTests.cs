@@ -162,9 +162,11 @@ namespace StickAndPuck.Tests.AI.SpecialTeams
                 RuleSet.Shl.SpecialTeams && RuleSet.Arcade.SpecialTeams && RuleSet.Nhl.SpecialTeams,
                 "special teams are on in SHL, Arcade and NHL"
             );
-            RuleRow row = RuleRows.Shown.Single(r =>
-                string.Equals(r.Key, nameof(RuleSet.SpecialTeams), StringComparison.Ordinal)
-            );
+            RuleRow row = RuleRows
+                .Shown()
+                .Single(r =>
+                    string.Equals(r.Key, nameof(RuleSet.SpecialTeams), StringComparison.Ordinal)
+                );
             Check(
                 new RuleChoice().With(row, "Off").Resolve()
                     is { SpecialTeams: false, Custom: true },

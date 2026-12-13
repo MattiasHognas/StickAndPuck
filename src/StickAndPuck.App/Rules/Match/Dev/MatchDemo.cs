@@ -132,8 +132,8 @@ namespace StickAndPuck.App.Rules.Match.Dev
                 return;
             }
 
-            Player d =
-                skaters.FirstOrDefault(p => p.Data.Position == PlayingPosition.D) ?? skaters[0];
+            Player d = skaters.FirstOrDefault(p => p.Data.Position == PlayingPosition.D)
+                ?? skaters[0];
             int end = FaceoffFormation.DefendedEnd(world.Match, Side.Home) * (own ? 1 : -1);
             Vector3 spot = new(end * 19f, 0, -1f);
             if (world.Time - shotAt < 2f)

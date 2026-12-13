@@ -39,10 +39,8 @@ namespace StickAndPuck.App.Screens
         {
             List<MenuItem> items =
             [
-                new MenuItem(
-                    Text.Get(K.Show),
-                    value: Text.Get(Views[view]),
-                    change: d => view = (((view + d) % Views.Length) + Views.Length) % Views.Length
+                new MenuItem(Text.Get(K.Show), value: Text.Get(Views[view]), change: d =>
+                    view = (((view + d) % Views.Length) + Views.Length) % Views.Length
                 ),
             ];
             if (App.Season.Current.Is(s => s.Playoffs.HasValue))

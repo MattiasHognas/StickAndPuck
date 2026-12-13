@@ -89,19 +89,17 @@ namespace StickAndPuck.Tests.Fights
         /// <summary>Physics, the match rules, the bench, penalties, fights and the referee: everything but the players moving themselves.</summary>
         private static ISystem[] Systems(World world)
         {
-            return Sets.GetValue(
-                world,
-                _ =>
-                    [
-                        new LinesSystem(),
-                        new PuckPhysics(),
-                        new MatchRules(),
-                        new OffsideRule(),
-                        new IcingRule(),
-                        new PenaltyRules(),
-                        new FightSystem(),
-                        new RefereeSystem(),
-                    ]
+            return Sets.GetValue(world, _ =>
+                [
+                    new LinesSystem(),
+                    new PuckPhysics(),
+                    new MatchRules(),
+                    new OffsideRule(),
+                    new IcingRule(),
+                    new PenaltyRules(),
+                    new FightSystem(),
+                    new RefereeSystem(),
+                ]
             );
         }
 

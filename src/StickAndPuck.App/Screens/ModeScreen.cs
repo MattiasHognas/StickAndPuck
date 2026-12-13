@@ -31,9 +31,8 @@ namespace StickAndPuck.App.Screens
             if (board)
             {
                 items.Add(
-                    new MenuItem(
-                        Text.Get(K.ArcadeBestRunsItem),
-                        () => Flow.Push(new ArcadeBoardScreen(App))
+                    new MenuItem(Text.Get(K.ArcadeBestRunsItem), () =>
+                        Flow.Push(new ArcadeBoardScreen(App))
                     )
                 );
             }

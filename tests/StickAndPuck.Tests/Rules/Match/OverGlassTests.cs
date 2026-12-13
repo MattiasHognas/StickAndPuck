@@ -154,7 +154,7 @@ namespace StickAndPuck.Tests.Rules.Match
                 );
                 RuleSet custom = RuleChoice.Of(RulePreset.Arcade).With(row, "On").Resolve();
                 Check(
-                    RuleRows.Shown.Contains(row)
+                    RuleRows.Shown().Contains(row)
                         && string.Equals(row.Get(custom), "On", StringComparison.Ordinal)
                         && custom.Custom,
                     $"{key} is a rule on the rules page that can be switched on for Arcade"
@@ -258,19 +258,13 @@ namespace StickAndPuck.Tests.Rules.Match
             Player d = Skater(w, Side.Home);
             Player tip = Skater(w, Side.Away);
             // the opponent gets a piece of it a few steps into the flight (a stick or a block)
-            List<MatchEvent> ev = Flip(
-                w,
-                d,
-                new Vector3(-20, 0.1f, 8),
-                OverTheGlass,
-                (x, step) =>
+            List<MatchEvent> ev = Flip(w, d, new Vector3(-20, 0.1f, 8), OverTheGlass, (x, step) =>
+            {
+                if (step == 3)
                 {
-                    if (step == 3)
-                    {
-                        x.Puck.LastTouch = tip.Id;
-                    }
+                    x.Puck.LastTouch = tip.Id;
                 }
-            );
+            });
             List<PuckOverGlass> over = [.. ev.OfType<PuckOverGlass>()];
             Check(
                 over.Count == 1 && over[0].PlayerId == tip.Id && !over[0].Direct,

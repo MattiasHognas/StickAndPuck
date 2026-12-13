@@ -153,59 +153,29 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 CoachMood.Pleased,
                 "the human's club away: its own hat trick"
             );
-            Expect(
-                Crafted(
-                    2,
-                    0,
-                    (s, _) =>
-                    {
-                        Named(s, "Lundqvist").Saves = 28;
-                        Named(s, "Hasek").Saves = 30;
-                    }
-                ),
-                ReactionKind.Shutout,
-                "Lundqvist",
-                CoachMood.Pleased,
-                "a shutout names our goalie"
-            );
+            Expect(Crafted(2, 0, (s, _) =>
+                {
+                    Named(s, "Lundqvist").Saves = 28;
+                    Named(s, "Hasek").Saves = 30;
+                }), ReactionKind.Shutout, "Lundqvist", CoachMood.Pleased, "a shutout names our goalie");
         }
 
         [Test]
         public void LeadsAndExtraTime()
         {
-            Expect(
-                Crafted(
-                    3,
-                    4,
-                    (s, _) =>
-                    {
-                        s.HomeMaxLead = 2;
-                        Named(s, "Berg").PlusMinus = -2;
-                        Named(s, "Lindqvist").PlusMinus = 1;
-                    }
-                ),
-                ReactionKind.BlownLead,
-                "Berg",
-                CoachMood.Angry,
-                "a two-goal lead blown names the worst plus/minus"
-            );
-            Expect(
-                Crafted(
-                    4,
-                    3,
-                    (s, _) =>
-                    {
-                        s.AwayMaxLead = 2;
-                        Named(s, "Forsberg").Goals = 1;
-                        Named(s, "Forsberg").Assists = 2;
-                        Named(s, "Lindqvist").Goals = 2;
-                    }
-                ),
-                ReactionKind.Comeback,
-                "Forsberg",
-                CoachMood.Pleased,
-                "a win from two down names the top scorer"
-            );
+            Expect(Crafted(3, 4, (s, _) =>
+                {
+                    s.HomeMaxLead = 2;
+                    Named(s, "Berg").PlusMinus = -2;
+                    Named(s, "Lindqvist").PlusMinus = 1;
+                }), ReactionKind.BlownLead, "Berg", CoachMood.Angry, "a two-goal lead blown names the worst plus/minus");
+            Expect(Crafted(4, 3, (s, _) =>
+                {
+                    s.AwayMaxLead = 2;
+                    Named(s, "Forsberg").Goals = 1;
+                    Named(s, "Forsberg").Assists = 2;
+                    Named(s, "Lindqvist").Goals = 2;
+                }), ReactionKind.Comeback, "Forsberg", CoachMood.Pleased, "a win from two down names the top scorer");
             Expect(
                 Crafted(3, 2, (s, _) => Named(s, "Berg").Decider = true, ResultKind.Overtime),
                 ReactionKind.Decider,
@@ -246,22 +216,12 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 CoachMood.Angry,
                 "a lost fight in a loss"
             );
-            Expect(
-                Crafted(
-                    2,
-                    3,
-                    (s, _) =>
-                    {
-                        Named(s, "Lindqvist").Penalties = 1;
-                        Named(s, "Berg").Penalties = 3;
-                        Named(s, "Forsberg").Penalties = 1;
-                    }
-                ),
-                ReactionKind.PenaltyTrouble,
-                "Berg",
-                CoachMood.Angry,
-                "five penalties name the most boxed player"
-            );
+            Expect(Crafted(2, 3, (s, _) =>
+                {
+                    Named(s, "Lindqvist").Penalties = 1;
+                    Named(s, "Berg").Penalties = 3;
+                    Named(s, "Forsberg").Penalties = 1;
+                }), ReactionKind.PenaltyTrouble, "Berg", CoachMood.Angry, "five penalties name the most boxed player");
             Expect(
                 Crafted(2, 1, (s, _) => Named(s, "Forsberg").FightsWon = 1),
                 ReactionKind.WonFight,
@@ -274,22 +234,12 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 "the other club's hat trick and nothing of ours",
                 CoachTemper.Normal
             );
-            Expect(
-                Crafted(
-                    1,
-                    4,
-                    (s, _) =>
-                    {
-                        s.HomeMaxLead = 1;
-                        Named(s, "Lindqvist").Goals = 3;
-                        Named(s, "Berg").FightsLost = 1;
-                    }
-                ),
-                ReactionKind.HatTrick,
-                "Lindqvist",
-                CoachMood.Neutral,
-                "a hat trick beats a lost fight"
-            );
+            Expect(Crafted(1, 4, (s, _) =>
+                {
+                    s.HomeMaxLead = 1;
+                    Named(s, "Lindqvist").Goals = 3;
+                    Named(s, "Berg").FightsLost = 1;
+                }), ReactionKind.HatTrick, "Lindqvist", CoachMood.Neutral, "a hat trick beats a lost fight");
         }
 
         [Test]
@@ -316,10 +266,8 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 CoachTemper.Strong
             );
 
-            (LastGame, MatchStatSheet) saves = Crafted(
-                2,
-                1,
-                (s, _) => Named(s, "Lundqvist").Saves = 32
+            (LastGame, MatchStatSheet) saves = Crafted(2, 1, (s, _) =>
+                Named(s, "Lundqvist").Saves = 32
             );
             ExpectNone(saves, "normal: 32 saves is an ordinary night", CoachTemper.Normal);
             Expect(

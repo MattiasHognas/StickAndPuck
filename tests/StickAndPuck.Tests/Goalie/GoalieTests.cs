@@ -167,12 +167,8 @@ namespace StickAndPuck.Tests.Goalie
                 g.Position = GoalieModel.Spot(1, new Vector3(14, 0, 0));
                 _ = Run(world, goalie, physics, 0.6f); // settle back into the crease
                 shot(world, dice);
-                List<MatchEvent> events = Run(
-                    world,
-                    goalie,
-                    physics,
-                    1.6f,
-                    w => inCrease &= InCrease(g)
+                List<MatchEvent> events = Run(world, goalie, physics, 1.6f, w =>
+                    inCrease &= InCrease(g)
                 );
                 int at = events.FindIndex(e => e is ShotSaved or GoalScored);
                 if (at < 0)
@@ -400,33 +396,27 @@ namespace StickAndPuck.Tests.Goalie
                 _ = Run(world, goalie, physics, 0.6f);
                 StraightShot(world, dice);
                 bool saved = false;
-                _ = Run(
-                    world,
-                    goalie,
-                    physics,
-                    1.2f,
-                    w =>
+                _ = Run(world, goalie, physics, 1.2f, w =>
+                {
+                    if (saved || !w.Events.Current.Any(e => e is ShotSaved))
                     {
-                        if (saved || !w.Events.Current.Any(e => e is ShotSaved))
-                        {
-                            return;
-                        }
-
-                        saved = true;
-                        saves++;
-                        if (w.Puck.Carrier == g.Id)
-                        {
-                            held++;
-                            return;
-                        }
-                        speed += w.Puck.Velocity.Length();
-                        Vector3 v = Vector3.Normalize(w.Puck.Velocity with { Y = 0 });
-                        if (MathF.Abs(v.Z) < 0.5f)
-                        {
-                            slot++;
-                        }
+                        return;
                     }
-                );
+
+                    saved = true;
+                    saves++;
+                    if (w.Puck.Carrier == g.Id)
+                    {
+                        held++;
+                        return;
+                    }
+                    speed += w.Puck.Velocity.Length();
+                    Vector3 v = Vector3.Normalize(w.Puck.Velocity with { Y = 0 });
+                    if (MathF.Abs(v.Z) < 0.5f)
+                    {
+                        slot++;
+                    }
+                });
             }
             int rebounds = Math.Max(1, saves - held);
             return ((float)held / Math.Max(1, saves), speed / rebounds, (float)slot / rebounds);

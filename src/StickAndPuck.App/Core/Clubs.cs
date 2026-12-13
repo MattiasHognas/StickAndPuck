@@ -17,9 +17,10 @@ namespace StickAndPuck.App.Core
         /// <summary>Reads one club file.</summary>
         public static ClubData Load(string path)
         {
-            ClubData club =
-                JsonSerializer.Deserialize(File.ReadAllText(path), ClubJsonContext.Default.ClubData)
-                ?? throw new InvalidDataException($"{path} is empty");
+            ClubData club = JsonSerializer.Deserialize(
+                File.ReadAllText(path),
+                ClubJsonContext.Default.ClubData
+            ) ?? throw new InvalidDataException($"{path} is empty");
             if (string.IsNullOrWhiteSpace(club.Id))
             {
                 club = club with { Id = Path.GetFileNameWithoutExtension(path) };
@@ -47,11 +48,10 @@ namespace StickAndPuck.App.Core
                     )
             )
             {
-                ClubData club =
-                    JsonSerializer.Deserialize(
-                        ResourceLoader.ReadText(resourceName),
-                        ClubJsonContext.Default.ClubData
-                    ) ?? throw new InvalidDataException($"{resourceName} is empty");
+                ClubData club = JsonSerializer.Deserialize(
+                    ResourceLoader.ReadText(resourceName),
+                    ClubJsonContext.Default.ClubData
+                ) ?? throw new InvalidDataException($"{resourceName} is empty");
                 if (string.IsNullOrWhiteSpace(club.Id))
                 {
                     club = club with { Id = resourceName.Split('.')[^2] };

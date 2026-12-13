@@ -216,9 +216,10 @@ namespace StickAndPuck.App.Replay
                 switch (line[0])
                 {
                     case 'h':
-                        r.Header =
-                            JsonSerializer.Deserialize(rest, ReplayJsonContext.Default.ReplayHeader)
-                            ?? throw new InvalidDataException("empty replay header");
+                        r.Header = JsonSerializer.Deserialize(
+                            rest,
+                            ReplayJsonContext.Default.ReplayHeader
+                        ) ?? throw new InvalidDataException("empty replay header");
                         break;
                     case 'f':
                         r.Start = InputFrame.Read(rest);

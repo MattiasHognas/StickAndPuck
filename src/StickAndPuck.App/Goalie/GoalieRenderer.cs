@@ -38,14 +38,12 @@ namespace StickAndPuck.App.Goalie
 
         private int Find(string name)
         {
-            return Array.FindIndex(
-                clips,
-                a =>
-                    string.Equals(
-                        a.NameToString(),
-                        $"goalie_{name}",
-                        StringComparison.OrdinalIgnoreCase
-                    )
+            return Array.FindIndex(clips, a =>
+                string.Equals(
+                    a.NameToString(),
+                    $"goalie_{name}",
+                    StringComparison.OrdinalIgnoreCase
+                )
             );
         }
 

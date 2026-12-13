@@ -40,10 +40,8 @@ namespace StickAndPuck.App.Players.Movement
 
         private int Find(string name)
         {
-            return Array.FindIndex(
-                clips,
-                a =>
-                    string.Equals(ClipName(a), $"skater_{name}", StringComparison.OrdinalIgnoreCase)
+            return Array.FindIndex(clips, a =>
+                string.Equals(ClipName(a), $"skater_{name}", StringComparison.OrdinalIgnoreCase)
             );
         }
 

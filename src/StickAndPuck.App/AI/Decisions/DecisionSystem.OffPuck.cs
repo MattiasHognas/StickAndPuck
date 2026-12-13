@@ -203,16 +203,16 @@ namespace StickAndPuck.App.AI.Decisions
             int end = PuckHandling.AttackEnd(world, shot.Side);
             Vector3 net = new(end * RinkSpec.GoalLineX, 0, 0);
             return world
-                    .OnIce(shot.Side)
-                    .Where(o =>
-                        !o.IsGoalie
-                        && o.Slot < 0
-                        && !Roles.IsDefence(PositioningModel.RoleOf(world, o))
-                        && PositioningModel.JobOf(world, o) != Job.Chase
-                        && Vector3.Distance(o.Position, net) < 14f
-                    )
-                    .MinBy(o => Vector3.Distance(o.Position, net))
-                    ?.Id
+                .OnIce(shot.Side)
+                .Where(o =>
+                    !o.IsGoalie
+                    && o.Slot < 0
+                    && !Roles.IsDefence(PositioningModel.RoleOf(world, o))
+                    && PositioningModel.JobOf(world, o) != Job.Chase
+                    && Vector3.Distance(o.Position, net) < 14f
+                )
+                .MinBy(o => Vector3.Distance(o.Position, net))
+                ?.Id
                 ?? -1;
         }
 

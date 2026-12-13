@@ -42,9 +42,8 @@ namespace StickAndPuck.App.Screens
             [
                 .. roster.Where(p => p.Position == PlayingPosition.G).Select(p => p.Traits),
             ];
-            int attack = Average(
-                forwards,
-                t => (t.ShotAccuracy + t.ShotPower + t.PuckControl + t.HockeyIq) / 4.0
+            int attack = Average(forwards, t =>
+                (t.ShotAccuracy + t.ShotPower + t.PuckControl + t.HockeyIq) / 4.0
             );
             int def = Average(defence, t => (t.Checking + t.HockeyIq + t.PuckControl) / 3.0);
             int speed = Average(skaters, t => (t.Acceleration + t.TopSpeed) / 2.0);

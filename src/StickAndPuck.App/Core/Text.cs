@@ -53,9 +53,9 @@ namespace StickAndPuck.App.Core
         public static IReadOnlyDictionary<string, string> Read(string path)
         {
             return JsonSerializer.Deserialize(
-                    ResourceLoader.ReadText(path),
-                    TextJsonContext.Default.DictionaryStringString
-                ) ?? throw new InvalidDataException($"{path} is empty");
+                ResourceLoader.ReadText(path),
+                TextJsonContext.Default.DictionaryStringString
+            ) ?? throw new InvalidDataException($"{path} is empty");
         }
 
         private static string Lookup(Language language, string key)

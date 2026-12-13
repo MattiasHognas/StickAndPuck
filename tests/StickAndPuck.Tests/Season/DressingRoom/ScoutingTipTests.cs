@@ -352,7 +352,7 @@ namespace StickAndPuck.Tests.Season.DressingRoom
             (DressingRoomContext context, string opponent) = Room(
                 new ClubTactics { Forecheck = Forecheck.Trap }
             );
-            IReadOnlyList<DressingRoomEntry> said = PreGameTalkSources.Build(context).All;
+            IReadOnlyList<DressingRoomEntry> said = PreGameTalkSources.Build(context).All();
             Check(
                 said.Count == 2
                     && said[0].Text.Contains(context.Name(opponent), StringComparison.Ordinal),
@@ -367,7 +367,7 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 $"the tip said is one of the true ones ({said[1].Text})"
             );
             Check(
-                Eq(PreGameTalkSources.Build(context).All[1].Text, said[1].Text),
+                Eq(PreGameTalkSources.Build(context).All()[1].Text, said[1].Text),
                 "the same game always gets the same tip"
             );
 
@@ -375,7 +375,7 @@ namespace StickAndPuck.Tests.Season.DressingRoom
             for (int seed = 1; seed <= 40; seed++)
             {
                 context.Season.Seed = seed;
-                lines.Add(PreGameTalkSources.Build(context).All[1].Text);
+                lines.Add(PreGameTalkSources.Build(context).All()[1].Text);
             }
 
             Check(lines.Count > 4, $"other seasons get other tips and lines ({lines.Count})");
@@ -385,7 +385,7 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 Rules = RuleSet.Shl with { ScoutingTips = false },
             };
             Check(
-                PreGameTalkSources.Build(off).All.Count == 1,
+                PreGameTalkSources.Build(off).All().Count == 1,
                 "with scouting tips off the coach only opens"
             );
             Check(!RuleSet.Arcade.ScoutingTips, "arcade rules have no scouting tips");

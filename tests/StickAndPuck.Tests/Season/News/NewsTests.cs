@@ -356,18 +356,18 @@ namespace StickAndPuck.Tests.Season.News
                 ReplaySetup.Of(setup),
                 ReplayJsonContext.Default.ReplaySetup
             );
-            ReplaySetup read =
-                JsonSerializer.Deserialize(json, ReplayJsonContext.Default.ReplaySetup)
-                ?? throw new InvalidOperationException("replay setup did not read");
+            ReplaySetup read = JsonSerializer.Deserialize(
+                json,
+                ReplayJsonContext.Default.ReplaySetup
+            ) ?? throw new InvalidOperationException("replay setup did not read");
             Check(
                 read.ToSetup(Clubs).StartEnergy.SequenceEqual(setup.StartEnergy),
                 "the replay keeps the tired start"
             );
-            ReplaySetup old =
-                JsonSerializer.Deserialize(
-                    json.Replace("\"startEnergy\":", "\"unused\":", StringComparison.Ordinal),
-                    ReplayJsonContext.Default.ReplaySetup
-                ) ?? throw new InvalidOperationException("old replay setup did not read");
+            ReplaySetup old = JsonSerializer.Deserialize(
+                json.Replace("\"startEnergy\":", "\"unused\":", StringComparison.Ordinal),
+                ReplayJsonContext.Default.ReplaySetup
+            ) ?? throw new InvalidOperationException("old replay setup did not read");
             Check(
                 old.ToSetup(Clubs).StartEnergy.SequenceEqual([1f, 1f]),
                 "an older replay starts everyone fresh"

@@ -39,13 +39,12 @@ namespace StickAndPuck.App.Screens
                     : K.PlayNextGame
             );
             List<MenuItem> items = [];
-            int offers = season.Select(s => s.Trades.Open.Count).Or(0);
+            int offers = season.Select(s => s.Trades.Open().Count).Or(0);
             if (offers > 0 && Flow.SeasonHasNextGame())
             {
                 items.Add(
-                    new MenuItem(
-                        Text.Format(K.TradeOffersItem, offers),
-                        () => Flow.Push(new TradeOfferScreen(App))
+                    new MenuItem(Text.Format(K.TradeOffersItem, offers), () =>
+                        Flow.Push(new TradeOfferScreen(App))
                     )
                 );
             }

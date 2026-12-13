@@ -122,34 +122,30 @@ namespace StickAndPuck.Tests.Players.Puck
             w.Puck.Position = PuckHandling.Blade(carrier);
             bool pressed = false,
                 checkedOnce = false;
-            _ = Run(
-                w,
-                2.5f,
-                i =>
+            _ = Run(w, 2.5f, i =>
+            {
+                float d = Vector2.Distance(
+                    new Vector2(carrier.Position.X, carrier.Position.Z),
+                    new Vector2(defender.Position.X, defender.Position.Z)
+                );
+                bool press = !pressed && !float.IsNaN(pressAt) && d <= pressAt;
+                pressed |= press;
+                carrier.Command = new PlayerCommand { Move = Vector2.UnitX, Deke = press };
+                Vector2 to = new(
+                    carrier.Position.X - defender.Position.X,
+                    carrier.Position.Z - defender.Position.Z
+                );
+                bool check =
+                    !checkedOnce
+                    && defender.Action == PlayerAction.None
+                    && CheckingModel.Target(w, defender) == carrier;
+                checkedOnce |= check;
+                defender.Command = new PlayerCommand
                 {
-                    float d = Vector2.Distance(
-                        new Vector2(carrier.Position.X, carrier.Position.Z),
-                        new Vector2(defender.Position.X, defender.Position.Z)
-                    );
-                    bool press = !pressed && !float.IsNaN(pressAt) && d <= pressAt;
-                    pressed |= press;
-                    carrier.Command = new PlayerCommand { Move = Vector2.UnitX, Deke = press };
-                    Vector2 to = new(
-                        carrier.Position.X - defender.Position.X,
-                        carrier.Position.Z - defender.Position.Z
-                    );
-                    bool check =
-                        !checkedOnce
-                        && defender.Action == PlayerAction.None
-                        && CheckingModel.Target(w, defender) == carrier;
-                    checkedOnce |= check;
-                    defender.Command = new PlayerCommand
-                    {
-                        Move = to.LengthSquared() > 0.01f ? Vector2.Normalize(to) : -Vector2.UnitX,
-                        Check = check,
-                    };
-                }
-            );
+                    Move = to.LengthSquared() > 0.01f ? Vector2.Normalize(to) : -Vector2.UnitX,
+                    Check = check,
+                };
+            });
             return w.Puck.Carrier == carrier.Id && carrier.Position.X > defender.Position.X + 1f;
         }
 
@@ -233,15 +229,11 @@ namespace StickAndPuck.Tests.Players.Puck
             w.Puck.Carrier = p.Id;
             w.Puck.Position = PuckHandling.Blade(p);
             float widest = 0;
-            _ = Run(
-                w,
-                1f,
-                i =>
-                {
-                    p.Command = new PlayerCommand { Move = Vector2.UnitX, Deke = i == 5 };
-                    widest = Math.Max(widest, MathF.Abs(p.Position.Z));
-                }
-            );
+            _ = Run(w, 1f, i =>
+            {
+                p.Command = new PlayerCommand { Move = Vector2.UnitX, Deke = i == 5 };
+                widest = Math.Max(widest, MathF.Abs(p.Position.Z));
+            });
             Check(
                 w.Puck.Carrier == p.Id && widest > 0.5f,
                 string.Create(
@@ -345,30 +337,26 @@ namespace StickAndPuck.Tests.Players.Puck
             int shotStep = -1,
                 hadStep = -1;
             float shotSpeed = 0;
-            List<MatchEvent> events = Run(
-                w,
-                2.5f,
-                i =>
+            List<MatchEvent> events = Run(w, 2.5f, i =>
+            {
+                passer.Command = new PlayerCommand
                 {
-                    passer.Command = new PlayerCommand
+                    Move = i < 3 ? toReceiver : Vector2.Zero,
+                    Pass = i == 2,
+                };
+                receiver.Command = new PlayerCommand
+                {
+                    Shoot = i >= shootFrom && i < shootFrom + shootFor,
+                };
+                if (w.Puck.Carrier == receiver.Id)
+                {
+                    carried = true;
+                    if (hadStep < 0)
                     {
-                        Move = i < 3 ? toReceiver : Vector2.Zero,
-                        Pass = i == 2,
-                    };
-                    receiver.Command = new PlayerCommand
-                    {
-                        Shoot = i >= shootFrom && i < shootFrom + shootFor,
-                    };
-                    if (w.Puck.Carrier == receiver.Id)
-                    {
-                        carried = true;
-                        if (hadStep < 0)
-                        {
-                            hadStep = i;
-                        }
+                        hadStep = i;
                     }
                 }
-            );
+            });
             foreach (
                 ShotTaken e in events
                     .OfType<ShotTaken>()

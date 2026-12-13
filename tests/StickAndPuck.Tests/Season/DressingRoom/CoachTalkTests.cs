@@ -65,13 +65,21 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 "SHL and NHL give the pre-game talk at normal strength, Arcade none"
             );
             Check(
-                RuleRows.Shown.Any(r =>
-                    string.Equals(r.Key, nameof(RuleSet.PreGameTalk), StringComparison.Ordinal)
-                    && string.Equals(r.Group, K.RuleGroupSeason, StringComparison.Ordinal)
-                )
-                    && RuleRows.Shown.Any(r =>
-                        string.Equals(r.Key, nameof(RuleSet.TalkStrength), StringComparison.Ordinal)
-                    ),
+                RuleRows
+                    .Shown()
+                    .Any(r =>
+                        string.Equals(r.Key, nameof(RuleSet.PreGameTalk), StringComparison.Ordinal)
+                        && string.Equals(r.Group, K.RuleGroupSeason, StringComparison.Ordinal)
+                    )
+                    && RuleRows
+                        .Shown()
+                        .Any(r =>
+                            string.Equals(
+                                r.Key,
+                                nameof(RuleSet.TalkStrength),
+                                StringComparison.Ordinal
+                            )
+                        ),
                 "the talk and its strength are rows in the rules page's season group"
             );
             Check(
@@ -237,7 +245,7 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 ? game.Away
                 : game.Home;
             DressingRoomContext context = DressingRoomContext.Of(season, clubs, RuleSet.Shl);
-            IReadOnlyList<DressingRoomEntry> said = PreGameTalkSources.Build(context).All;
+            IReadOnlyList<DressingRoomEntry> said = PreGameTalkSources.Build(context).All();
             Check(
                 said.Count >= 1
                     && said[0].Text.Contains(context.Name(opponent), StringComparison.Ordinal),
@@ -289,20 +297,20 @@ namespace StickAndPuck.Tests.Season.DressingRoom
                 ReplaySetup.Of(setup),
                 ReplayJsonContext.Default.ReplaySetup
             );
-            ReplaySetup read =
-                JsonSerializer.Deserialize(json, ReplayJsonContext.Default.ReplaySetup)
-                ?? throw new InvalidOperationException("replay setup did not read");
+            ReplaySetup read = JsonSerializer.Deserialize(
+                json,
+                ReplayJsonContext.Default.ReplaySetup
+            ) ?? throw new InvalidOperationException("replay setup did not read");
             Check(
                 read.ToSetup(WorldBuilder.Clubs).Talk == setup.Talk,
                 S(
                     $"the replay keeps the talk ({json[json.IndexOf("\"talk\"", StringComparison.Ordinal)..]})"
                 )
             );
-            ReplaySetup old =
-                JsonSerializer.Deserialize(
-                    json.Replace("\"talk\":", "\"unused\":", StringComparison.Ordinal),
-                    ReplayJsonContext.Default.ReplaySetup
-                ) ?? throw new InvalidOperationException("old replay setup did not read");
+            ReplaySetup old = JsonSerializer.Deserialize(
+                json.Replace("\"talk\":", "\"unused\":", StringComparison.Ordinal),
+                ReplayJsonContext.Default.ReplaySetup
+            ) ?? throw new InvalidOperationException("old replay setup did not read");
             Check(!old.Talk.HasValue, "an older replay without a talk reads with none");
 
             // the talk is part of the match: the same talk replays the same match, another plays a different one

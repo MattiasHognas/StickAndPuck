@@ -44,10 +44,8 @@ namespace StickAndPuck.App.Screens
             items.Add(new MenuItem(Text.Get(K.NewGame), () => Flow.Push(new ModeScreen(App))));
             items.Add(new MenuItem(Text.Get(K.Standings), Standings, enabled: saved));
             items.Add(
-                new MenuItem(
-                    Text.Get(K.League),
-                    Leagues.Name(Flow.League),
-                    d => PickLeague(Leagues.Next(Flow.League, d))
+                new MenuItem(Text.Get(K.League), Leagues.Name(Flow.League), d =>
+                    PickLeague(Leagues.Next(Flow.League, d))
                 )
             ); // continue, sim and standings follow the league's own save
             items.Add(new MenuItem(Text.Get(K.Settings), () => Flow.Push(new SettingsScreen(App))));
@@ -120,37 +118,32 @@ namespace StickAndPuck.App.Screens
         {
             ScreenFlow flow = app.Screens;
             flow.Push(
-                new TeamSelectScreen(
-                    app,
-                    Text.Get(K.PickYourClub),
-                    Maybe.None<ClubData>(),
-                    club =>
+                new TeamSelectScreen(app, Text.Get(K.PickYourClub), Maybe.None<ClubData>(), club =>
+                {
+                    void Begin()
                     {
-                        void Begin()
-                        {
-                            SeasonState season = app.Season.StartNew(
-                                flow.ClubsOf(club.League),
-                                club.Id
-                            ); // at the league's own save
-                            season.Rules = RulePicks.Choice(app).Resolve(); // the rules picked on team select (the league's preset unless changed), in either league
-                            SeasonSave.Write(season, app.Season.SavePath);
+                        SeasonState season = app.Season.StartNew(
+                            flow.ClubsOf(club.League),
+                            club.Id
+                        ); // at the league's own save
+                        season.Rules = RulePicks.Choice(app).Resolve(); // the rules picked on team select (the league's preset unless changed), in either league
+                        SeasonSave.Write(season, app.Season.SavePath);
 
-                            Console.WriteLine(
-                                $"SAP: screens: new season for {club.Id}, {season.Games.Count} games, board goal {season.Goal.Or(BoardGoal.MakePlayoffs)}, saved to {app.Season.SavePath}"
-                            );
-                            flow.PlaySeasonGame();
-                        }
-
-                        if (!ask || !SeasonSave.Read(SeasonSave.PathFor(club.League)).HasValue)
-                        {
-                            Begin();
-                        }
-                        else
-                        {
-                            flow.Push(new ConfirmScreen(app, Text.Get(K.ReplaceSave), Begin));
-                        }
+                        Console.WriteLine(
+                            $"SAP: screens: new season for {club.Id}, {season.Games.Count} games, board goal {season.Goal.Or(BoardGoal.MakePlayoffs)}, saved to {app.Season.SavePath}"
+                        );
+                        flow.PlaySeasonGame();
                     }
-                )
+
+                    if (!ask || !SeasonSave.Read(SeasonSave.PathFor(club.League)).HasValue)
+                    {
+                        Begin();
+                    }
+                    else
+                    {
+                        flow.Push(new ConfirmScreen(app, Text.Get(K.ReplaceSave), Begin));
+                    }
+                })
             );
         }
 

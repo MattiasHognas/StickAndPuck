@@ -240,24 +240,21 @@ namespace StickAndPuck.Tests.Screens
                 fullWhenClear = true,
                 upThroughMove = true,
                 seenClear = false;
-            PlayOut(
-                world,
-                t =>
+            PlayOut(world, t =>
+            {
+                float lift = tifo.Lift(world.Time);
+                early |= t.Elapsed < TitleIntro.TifoAt - Game.Step && tifo.Up;
+                if (t.Reveal >= 1 && !t.Done)
                 {
-                    float lift = tifo.Lift(world.Time);
-                    early |= t.Elapsed < TitleIntro.TifoAt - Game.Step && tifo.Up;
-                    if (t.Reveal >= 1 && !t.Done)
-                    {
-                        seenClear = true;
-                        fullWhenClear &= tifo.Up && lift >= 1f;
-                    }
-
-                    if (t.Elapsed is >= TitleIntro.MoveFrom and < TitleIntro.Seconds)
-                    {
-                        upThroughMove &= tifo.Up && tifo.Section == TifoMoments.StartSection;
-                    }
+                    seenClear = true;
+                    fullWhenClear &= tifo.Up && lift >= 1f;
                 }
-            );
+
+                if (t.Elapsed is >= TitleIntro.MoveFrom and < TitleIntro.Seconds)
+                {
+                    upThroughMove &= tifo.Up && tifo.Section == TifoMoments.StartSection;
+                }
+            });
             Check(!early, "the tifo waits for its beat in the black");
             Check(
                 seenClear && fullWhenClear,

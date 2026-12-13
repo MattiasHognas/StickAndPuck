@@ -66,9 +66,8 @@ namespace StickAndPuck.App.Screens
                 [
                     SeasonEnd.RecapItem(app),
                     new MenuItem(Text.Get(K.Continue), app.Screens.Pop),
-                    new MenuItem(
-                        Text.Get(K.SeasonStats),
-                        () => app.Screens.Replace(new SeasonStatsScreen(app))
+                    new MenuItem(Text.Get(K.SeasonStats), () =>
+                        app.Screens.Replace(new SeasonStatsScreen(app))
                     ),
                 ]
             );
@@ -281,9 +280,8 @@ namespace StickAndPuck.App.Screens
                 Name(clubs, run.UserClub),
                 statLines,
                 [
-                    new MenuItem(
-                        Text.Get(K.BestRuns),
-                        () => app.Screens.Replace(new ArcadeBoardScreen(app))
+                    new MenuItem(Text.Get(K.BestRuns), () =>
+                        app.Screens.Replace(new ArcadeBoardScreen(app))
                     ),
                     new MenuItem(Text.Get(K.Continue), app.Screens.Pop),
                 ]

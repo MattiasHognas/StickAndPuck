@@ -44,14 +44,12 @@ namespace StickAndPuck.App.Season.Endings
 
         private int Find(Body body, string clip)
         {
-            return Array.FindIndex(
-                clips[(int)body],
-                a =>
-                    string.Equals(
-                        a.NameToString(),
-                        $"{Prefix(body)}_{clip}",
-                        StringComparison.OrdinalIgnoreCase
-                    )
+            return Array.FindIndex(clips[(int)body], a =>
+                string.Equals(
+                    a.NameToString(),
+                    $"{Prefix(body)}_{clip}",
+                    StringComparison.OrdinalIgnoreCase
+                )
             );
         }
 

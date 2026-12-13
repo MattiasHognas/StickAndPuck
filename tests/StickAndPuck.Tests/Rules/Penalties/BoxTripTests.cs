@@ -48,19 +48,17 @@ namespace StickAndPuck.Tests.Rules.Penalties
             Action<World> each
         )
         {
-            ISystem[] systems = Sets.GetValue(
-                world,
-                _ =>
-                    [
-                        new LinesSystem(),
-                        new PuckPhysics(),
-                        new MatchRules(),
-                        new OffsideRule(),
-                        new IcingRule(),
-                        new OvertimeRules(),
-                        new PenaltyRules(),
-                        new RefereeSystem(),
-                    ]
+            ISystem[] systems = Sets.GetValue(world, _ =>
+                [
+                    new LinesSystem(),
+                    new PuckPhysics(),
+                    new MatchRules(),
+                    new OffsideRule(),
+                    new IcingRule(),
+                    new OvertimeRules(),
+                    new PenaltyRules(),
+                    new RefereeSystem(),
+                ]
             );
             List<MatchEvent> events = [];
             for (int i = 0; i < limit / Game.Step && !until(world); i++)

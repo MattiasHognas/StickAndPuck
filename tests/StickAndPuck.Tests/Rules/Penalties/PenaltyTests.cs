@@ -72,19 +72,17 @@ namespace StickAndPuck.Tests.Rules.Penalties
         /// <summary>Physics, the match rules, the bench, penalties and the referee: everything but the players moving themselves.</summary>
         private static ISystem[] Systems(World world)
         {
-            return Sets.GetValue(
-                world,
-                _ =>
-                    [
-                        new LinesSystem(),
-                        new PuckPhysics(),
-                        new MatchRules(),
-                        new OffsideRule(),
-                        new IcingRule(),
-                        new OvertimeRules(),
-                        new PenaltyRules(),
-                        new RefereeSystem(),
-                    ]
+            return Sets.GetValue(world, _ =>
+                [
+                    new LinesSystem(),
+                    new PuckPhysics(),
+                    new MatchRules(),
+                    new OffsideRule(),
+                    new IcingRule(),
+                    new OvertimeRules(),
+                    new PenaltyRules(),
+                    new RefereeSystem(),
+                ]
             );
         }
 
@@ -1400,8 +1398,9 @@ namespace StickAndPuck.Tests.Rules.Penalties
                 foreach (PenaltyCalled e in w.Events.Of<PenaltyCalled>())
                 {
                     calls++;
-                    string what =
-                        w.Match.Penalties.LastOrDefault(p => p.PlayerId == e.PlayerId)?.Infraction
+                    string what = w.Match.Penalties.LastOrDefault(p =>
+                        p.PlayerId == e.PlayerId
+                    )?.Infraction
                         ?? "?";
                     kinds[what] = kinds.GetValueOrDefault(what) + 1;
                 }

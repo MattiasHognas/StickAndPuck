@@ -21,8 +21,8 @@ namespace StickAndPuck.App.AI.Tactics.Dev
             {
                 string id = Env.Get(variable) is { Length: > 0 } v ? v : fallback;
                 return clubs.FirstOrDefault(c =>
-                        string.Equals(c.Id, id, StringComparison.OrdinalIgnoreCase)
-                    )
+                    string.Equals(c.Id, id, StringComparison.OrdinalIgnoreCase)
+                )
                     ?? clubs.FirstOrDefault(c => c != other)
                     ?? clubs[0];
             }

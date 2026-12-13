@@ -73,9 +73,8 @@ namespace StickAndPuck.Tests.Rules.Offside
         /// <summary>One set of systems per world, so physics keeps its own state across runs.</summary>
         private static ISystem[] Systems(World world)
         {
-            return Sets.GetValue(
-                world,
-                _ => [new PuckPhysics(), new MatchRules(), new OffsideRule(), new IcingRule()]
+            return Sets.GetValue(world, _ =>
+                [new PuckPhysics(), new MatchRules(), new OffsideRule(), new IcingRule()]
             );
         }
 
@@ -154,15 +153,11 @@ namespace StickAndPuck.Tests.Rules.Offside
             c.Position = new Vector3(4, 0, 2);
             w.Puck.Carrier = c.Id;
             w.Puck.LastTouch = c.Id;
-            List<MatchEvent> ev = RunFor(
-                w,
-                1.5f,
-                x =>
-                {
-                    c.Position += new Vector3(9 * Game.Step, 0, 0);
-                    x.Puck.Position = c.Position + new Vector3(0.6f, 0, 0);
-                }
-            );
+            List<MatchEvent> ev = RunFor(w, 1.5f, x =>
+            {
+                c.Position += new Vector3(9 * Game.Step, 0, 0);
+                x.Puck.Position = c.Position + new Vector3(0.6f, 0, 0);
+            });
             Check(
                 c.Position.X > 15
                     && Count<OffsideCalled>(ev) == 0
@@ -413,17 +408,13 @@ namespace StickAndPuck.Tests.Rules.Offside
             Player g = w.OnIce(Side.Away).First(p => p.IsGoalie);
             ad.Position = new Vector3(22, 0, 10);
             Send(w, d, new Vector3(-10, 0, 5), new Vector3(30, 0, 0));
-            List<MatchEvent> ev = RunFor(
-                w,
-                1.5f,
-                x =>
+            List<MatchEvent> ev = RunFor(w, 1.5f, x =>
+            {
+                if (x.Puck.Position.X > 24 && x.Puck.LastTouch == d.Id)
                 {
-                    if (x.Puck.Position.X > 24 && x.Puck.LastTouch == d.Id)
-                    {
-                        x.Puck.LastTouch = g.Id;
-                    }
+                    x.Puck.LastTouch = g.Id;
                 }
-            );
+            });
             Check(Count<IcingCalled>(ev) == 0, "a puck the goalie touched is not icing");
         }
 

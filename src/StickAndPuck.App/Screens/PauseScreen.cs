@@ -23,12 +23,8 @@ namespace StickAndPuck.App.Screens
                 new MenuItem(Text.Get(K.Resume), Resume),
                 .. TimeOutItems(),
                 new MenuItem(Text.Get(K.Settings), () => Flow.Push(new SettingsScreen(App))),
-                new MenuItem(
-                    Text.Get(K.QuitToMenu),
-                    () =>
-                        Flow.Push(
-                            new ConfirmScreen(App, Text.Get(K.LeaveMatch), () => Flow.ToMenus())
-                        )
+                new MenuItem(Text.Get(K.QuitToMenu), () =>
+                    Flow.Push(new ConfirmScreen(App, Text.Get(K.LeaveMatch), () => Flow.ToMenus()))
                 ),
             ];
         }

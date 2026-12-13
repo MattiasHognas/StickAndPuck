@@ -197,14 +197,11 @@ namespace StickAndPuck.Tests.Physics
             World lob = Make();
             Shoot(lob, At(end, -4f, 0.3f), new Vector3(end * 6f, 6.5f, 0));
             bool roof = false;
-            List<MatchEvent> lev = Run(
-                lob,
-                3f,
-                each: x =>
-                    roof |=
-                        PuckMotion.Depth(x.Puck.Position, end) > 0
-                        && x.Puck.Position.Y >= RinkSpec.NetHeight - 0.01f
-                        && !PuckMotion.InsideNet(x.Puck.Position, end)
+            List<MatchEvent> lev = Run(lob, 3f, each: x =>
+                roof |=
+                    PuckMotion.Depth(x.Puck.Position, end) > 0
+                    && x.Puck.Position.Y >= RinkSpec.NetHeight - 0.01f
+                    && !PuckMotion.InsideNet(x.Puck.Position, end)
             );
             Check(
                 !Goal(lev) && Outside(lob.Puck.Position),
@@ -280,17 +277,12 @@ namespace StickAndPuck.Tests.Physics
             _ = Run(w, 0.1f, physics);
             w.Puck.Carrier = 7;
             float depth = d + 1f;
-            _ = Run(
-                w,
-                1f,
-                physics,
-                each: x =>
-                {
-                    depth = Math.Max(d - 0.5f, depth - 0.05f);
-                    x.Puck.Position = At(end, depth, 0.1f);
-                    x.Puck.Velocity = new Vector3(-end * 3f, 0, 0);
-                }
-            );
+            _ = Run(w, 1f, physics, each: x =>
+            {
+                depth = Math.Max(d - 0.5f, depth - 0.05f);
+                x.Puck.Position = At(end, depth, 0.1f);
+                x.Puck.Velocity = new Vector3(-end * 3f, 0, 0);
+            });
             Check(
                 PuckMotion.InsideNet(w.Puck.Position, end),
                 $"{End(end)}: a carried puck can be pushed through the mesh (set-up)"
@@ -314,16 +306,11 @@ namespace StickAndPuck.Tests.Physics
             _ = Run(side, 0.1f, sp);
             side.Puck.Carrier = 7;
             float z = 2f;
-            _ = Run(
-                side,
-                1f,
-                sp,
-                each: x =>
-                {
-                    z = Math.Max(0.3f, z - 0.05f);
-                    x.Puck.Position = At(end, 0.4f, z);
-                }
-            );
+            _ = Run(side, 1f, sp, each: x =>
+            {
+                z = Math.Max(0.3f, z - 0.05f);
+                x.Puck.Position = At(end, 0.4f, z);
+            });
             side.Puck.Carrier = -1;
             List<MatchEvent> sev = Run(side, 1.5f, sp);
             Check(
@@ -341,16 +328,11 @@ namespace StickAndPuck.Tests.Physics
             walk.Puck.Carrier = 0;
             walk.Puck.LastTouch = 0;
             float u = -1.5f;
-            List<MatchEvent> wev = Run(
-                walk,
-                1.5f,
-                wp,
-                each: x =>
-                {
-                    u = Math.Min(0.4f, u + 0.03f);
-                    x.Puck.Position = At(end, u, 0.2f);
-                }
-            );
+            List<MatchEvent> wev = Run(walk, 1.5f, wp, each: x =>
+            {
+                u = Math.Min(0.4f, u + 0.03f);
+                x.Puck.Position = At(end, u, 0.2f);
+            });
             List<GoalScored> g = [.. wev.OfType<GoalScored>()];
             Check(
                 g.Count == 1 && g[0].ScorerId == 0,
@@ -388,16 +370,12 @@ namespace StickAndPuck.Tests.Physics
                 World w = Make();
                 Player p = w.AddPlayer(Side.Home, skater, from);
                 bool overlap = false;
-                _ = Run(
-                    w,
-                    2f,
-                    each: x =>
-                    {
-                        overlap |= NetBody.Overlaps(p.Position, end);
-                        p.Velocity = velocity; // keeps pushing into the cage like a held stick
-                        p.Position += p.Velocity * Game.Step;
-                    }
-                );
+                _ = Run(w, 2f, each: x =>
+                {
+                    overlap |= NetBody.Overlaps(p.Position, end);
+                    p.Velocity = velocity; // keeps pushing into the cage like a held stick
+                    p.Position += p.Velocity * Game.Step;
+                });
                 Check(
                     !overlap,
                     $"{End(end)}: a skater driving {name} never gets into or over the cage"
@@ -411,15 +389,11 @@ namespace StickAndPuck.Tests.Physics
                 skater,
                 At(end, RinkSpec.NetDepth + 0.5f, -0.5f)
             );
-            _ = Run(
-                slide,
-                1f,
-                each: x =>
-                {
-                    sl.Velocity = new Vector3(-end * 2f, 0, 3f);
-                    sl.Position += sl.Velocity * Game.Step;
-                }
-            );
+            _ = Run(slide, 1f, each: x =>
+            {
+                sl.Velocity = new Vector3(-end * 2f, 0, 3f);
+                sl.Position += sl.Velocity * Game.Step;
+            });
             Check(
                 sl.Position.Z > (RinkSpec.NetWidth / 2) + PuckTuning.SkaterNetRadius,
                 string.Create(
@@ -434,16 +408,12 @@ namespace StickAndPuck.Tests.Physics
             carry.Puck.Position = At(end, RinkSpec.NetDepth + 1.2f, 0f);
             carry.Puck.Carrier = c.Id;
             Vector3 offset = carry.Puck.Position - c.Position;
-            _ = Run(
-                carry,
-                0.5f,
-                each: x =>
-                {
-                    c.Velocity = new Vector3(-end * 6f, 0, 0);
-                    c.Position += c.Velocity * Game.Step;
-                    x.Puck.Position += c.Velocity * Game.Step;
-                }
-            );
+            _ = Run(carry, 0.5f, each: x =>
+            {
+                c.Velocity = new Vector3(-end * 6f, 0, 0);
+                c.Position += c.Velocity * Game.Step;
+                x.Puck.Position += c.Velocity * Game.Step;
+            });
             Check(
                 Vector3.Distance(carry.Puck.Position - c.Position, offset) < 0.01f,
                 $"{End(end)}: the carried puck stays on the stick of a skater stopped by the cage"
@@ -480,20 +450,16 @@ namespace StickAndPuck.Tests.Physics
             Player ok = out_.AddPlayer(Side.Home, keeper, At(end, -0.4f, 0f));
             Vector3 target = At(end, RinkSpec.NetDepth + 0.8f, 0f);
             bool inCage = false;
-            _ = Run(
-                out_,
-                4f,
-                each: x =>
-                {
-                    inCage |= NetBody.Overlaps(ok.Position, end, goalie: true);
-                    Vector3 to = target - ok.Position;
-                    ok.Velocity =
-                        to.Length() > 0.05f
-                            ? Vector3.Normalize(to) * MathF.Min(4f, to.Length() / Game.Step)
-                            : Vector3.Zero;
-                    ok.Position += ok.Velocity * Game.Step;
-                }
-            );
+            _ = Run(out_, 4f, each: x =>
+            {
+                inCage |= NetBody.Overlaps(ok.Position, end, goalie: true);
+                Vector3 to = target - ok.Position;
+                ok.Velocity =
+                    to.Length() > 0.05f
+                        ? Vector3.Normalize(to) * MathF.Min(4f, to.Length() / Game.Step)
+                        : Vector3.Zero;
+                ok.Position += ok.Velocity * Game.Step;
+            });
             Check(
                 !inCage && Vector3.Distance(ok.Position, target) < 0.2f,
                 string.Create(
@@ -502,20 +468,16 @@ namespace StickAndPuck.Tests.Physics
                 )
             );
             Vector3 home = At(end, -0.4f, 0f);
-            _ = Run(
-                out_,
-                4f,
-                each: x =>
-                {
-                    inCage |= NetBody.Overlaps(ok.Position, end, goalie: true);
-                    Vector3 to = home - ok.Position;
-                    ok.Velocity =
-                        to.Length() > 0.05f
-                            ? Vector3.Normalize(to) * MathF.Min(4f, to.Length() / Game.Step)
-                            : Vector3.Zero;
-                    ok.Position += ok.Velocity * Game.Step;
-                }
-            );
+            _ = Run(out_, 4f, each: x =>
+            {
+                inCage |= NetBody.Overlaps(ok.Position, end, goalie: true);
+                Vector3 to = home - ok.Position;
+                ok.Velocity =
+                    to.Length() > 0.05f
+                        ? Vector3.Normalize(to) * MathF.Min(4f, to.Length() / Game.Step)
+                        : Vector3.Zero;
+                ok.Position += ok.Velocity * Game.Step;
+            });
             Check(
                 !inCage && Vector3.Distance(ok.Position, home) < 0.2f,
                 string.Create(
@@ -611,25 +573,21 @@ namespace StickAndPuck.Tests.Physics
             bool mouth = false;
             int insideSteps = 0;
             Vector3 last = from;
-            List<MatchEvent> ev = Run(
-                w,
-                3f,
-                each: x =>
+            List<MatchEvent> ev = Run(w, 3f, each: x =>
+            {
+                Vector3 p = x.Puck.Position;
+                if (PuckMotion.EnteredThroughMouth(last, p, end))
                 {
-                    Vector3 p = x.Puck.Position;
-                    if (PuckMotion.EnteredThroughMouth(last, p, end))
-                    {
-                        mouth = true;
-                    }
-
-                    if (!mouth && !Outside(p))
-                    {
-                        insideSteps++;
-                    }
-
-                    last = p;
+                    mouth = true;
                 }
-            );
+
+                if (!mouth && !Outside(p))
+                {
+                    insideSteps++;
+                }
+
+                last = p;
+            });
             inside += insideSteps;
             if (Goal(ev))
             {

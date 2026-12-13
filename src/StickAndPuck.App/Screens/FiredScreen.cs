@@ -22,9 +22,8 @@ namespace StickAndPuck.App.Screens
             return
             [
                 SeasonEnd.RecapItem(App),
-                new MenuItem(
-                    Text.Get(K.NewSeason),
-                    () => StartScreen.PickNewSeason(App, ask: false)
+                new MenuItem(Text.Get(K.NewSeason), () =>
+                    StartScreen.PickNewSeason(App, ask: false)
                 ),
                 new MenuItem(Text.Get(K.Standings), () => Flow.Push(new StandingsScreen(App))),
                 new MenuItem(Text.Get(K.MainMenu), Back),

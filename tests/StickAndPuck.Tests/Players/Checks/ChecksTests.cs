@@ -131,26 +131,22 @@ namespace StickAndPuck.Tests.Players.Checks
             checker.Velocity = new Vector3(checkerSpeed, 0, 0);
             Give(w, carrier);
             bool pressed = false;
-            List<MatchEvent> events = Run(
-                w,
-                2.5f,
-                (x, i) =>
+            List<MatchEvent> events = Run(w, 2.5f, (x, i) =>
+            {
+                carrier.Command = new PlayerCommand
                 {
-                    carrier.Command = new PlayerCommand
-                    {
-                        Move = new Vector2(carrierSpeed > 0 ? 0.3f : 0, 0),
-                    };
-                    bool press =
-                        !pressed && Vector3.Distance(checker.Position, carrier.Position) < 1.4f;
-                    pressed |= press;
-                    checker.Command = new PlayerCommand
-                    {
-                        Move = Vector2.UnitX,
-                        Sprint = true,
-                        Check = press,
-                    };
-                }
-            );
+                    Move = new Vector2(carrierSpeed > 0 ? 0.3f : 0, 0),
+                };
+                bool press =
+                    !pressed && Vector3.Distance(checker.Position, carrier.Position) < 1.4f;
+                pressed |= press;
+                checker.Command = new PlayerCommand
+                {
+                    Move = Vector2.UnitX,
+                    Sprint = true,
+                    Check = press,
+                };
+            });
             return (events, checker, carrier);
         }
 
@@ -299,24 +295,20 @@ namespace StickAndPuck.Tests.Players.Checks
             bool wasDown = false,
                 ignoredStick = true;
             float upAt = -1;
-            _ = Run(
-                w,
-                3f,
-                (x, i) =>
+            _ = Run(w, 3f, (x, i) =>
+            {
+                p.Command = new PlayerCommand { Move = -Vector2.UnitY }; // stick toward the far boards
+                checker.Command = new PlayerCommand { Check = i == 0 };
+                if (p.Action == PlayerAction.Fallen)
                 {
-                    p.Command = new PlayerCommand { Move = -Vector2.UnitY }; // stick toward the far boards
-                    checker.Command = new PlayerCommand { Check = i == 0 };
-                    if (p.Action == PlayerAction.Fallen)
-                    {
-                        wasDown = true;
-                        ignoredStick &= p.Position.Z > -0.3f;
-                    }
-                    else if (wasDown && upAt < 0)
-                    {
-                        upAt = x.Time;
-                    }
+                    wasDown = true;
+                    ignoredStick &= p.Position.Z > -0.3f;
                 }
-            );
+                else if (wasDown && upAt < 0)
+                {
+                    upAt = x.Time;
+                }
+            });
             Check(wasDown, "a full-strength check knocks an average player down");
             Check(
                 ignoredStick,
@@ -341,16 +333,12 @@ namespace StickAndPuck.Tests.Players.Checks
             Player carrier = Add(w, Side.Home, new Vector3(5, 0, 0));
             Player near = Add(w, Side.Away, new Vector3(6.2f, 0, 0), -Right);
             Give(w, carrier);
-            List<MatchEvent> events = Run(
-                w,
-                1f,
-                (x, i) =>
-                {
-                    lone.Command = new PlayerCommand { Check = i == 0 };
-                    carrier.Command = new PlayerCommand { Check = i == 0 };
-                    near.Command = default;
-                }
-            );
+            List<MatchEvent> events = Run(w, 1f, (x, i) =>
+            {
+                lone.Command = new PlayerCommand { Check = i == 0 };
+                carrier.Command = new PlayerCommand { Check = i == 0 };
+                near.Command = default;
+            });
             Check(
                 !events.Exists(e => e is CheckLanded),
                 "a check at nobody, or from the carrier, hits no one"
@@ -380,17 +368,13 @@ namespace StickAndPuck.Tests.Players.Checks
                 human.Slot = 0;
                 w.Puck.Position = PuckHandling.Blade(mate) + new Vector3(-0.3f, 0, 0);
                 w.Puck.Velocity = new Vector3(0.5f, 0, 0);
-                _ = Run(
-                    w,
-                    0.5f,
-                    (x, i) =>
+                _ = Run(w, 0.5f, (x, i) =>
+                {
+                    if (human.Slot == 0)
                     {
-                        if (human.Slot == 0)
-                        {
-                            human.Command = new PlayerCommand { Move = Vector2.UnitX };
-                        }
+                        human.Command = new PlayerCommand { Move = Vector2.UnitX };
                     }
-                );
+                });
                 bool follows = mode != ControlSwitching.Manual;
                 Check(
                     w.Puck.Carrier == mate.Id
@@ -449,25 +433,21 @@ namespace StickAndPuck.Tests.Players.Checks
             Give(w, them);
             int switches = 0,
                 last = a.Id;
-            _ = Run(
-                w,
-                4f,
-                (x, i) =>
+            _ = Run(w, 4f, (x, i) =>
+            {
+                float t = i * 0.08f;
+                them.Command = new PlayerCommand
                 {
-                    float t = i * 0.08f;
-                    them.Command = new PlayerCommand
-                    {
-                        Move = new Vector2(SimMath.Cos(t), SimMath.Sin(t)),
-                    };
-                    int now = x.Controlled(0).Select(p => p.Id).Or(-1);
-                    if (now != last)
-                    {
-                        switches++;
-                    }
-
-                    last = now;
+                    Move = new Vector2(SimMath.Cos(t), SimMath.Sin(t)),
+                };
+                int now = x.Controlled(0).Select(p => p.Id).Or(-1);
+                if (now != last)
+                {
+                    switches++;
                 }
-            );
+
+                last = now;
+            });
             Check(
                 switches <= 3,
                 string.Create(
@@ -488,17 +468,13 @@ namespace StickAndPuck.Tests.Players.Checks
             Player them = Add(w, Side.Away, new Vector3(9, 0, 0), -Right);
             human.Slot = 0;
             Give(w, them);
-            _ = Run(
-                w,
-                0.5f,
-                (x, i) =>
+            _ = Run(w, 0.5f, (x, i) =>
+            {
+                if (human.Slot == 0)
                 {
-                    if (human.Slot == 0)
-                    {
-                        human.Command = new PlayerCommand { SwitchPlayer = i == 10 };
-                    }
+                    human.Command = new PlayerCommand { SwitchPlayer = i == 10 };
                 }
-            );
+            });
             Check(
                 near.Slot == 0 && human.Slot == -1,
                 "Manual: the switch button moves control to the teammate nearest the puck"
@@ -509,10 +485,8 @@ namespace StickAndPuck.Tests.Players.Checks
             _ = Add(w2, Side.Home, new Vector3(1, 0, 2));
             carrier.Slot = 0;
             Give(w2, carrier);
-            _ = Run(
-                w2,
-                0.3f,
-                (x, i) => carrier.Command = new PlayerCommand { SwitchPlayer = i == 5 }
+            _ = Run(w2, 0.3f, (x, i) =>
+                carrier.Command = new PlayerCommand { SwitchPlayer = i == 5 }
             );
             Check(carrier.Slot == 0, "the switch button does nothing while you carry the puck");
         }
@@ -544,11 +518,8 @@ namespace StickAndPuck.Tests.Players.Checks
             checker.Velocity = new Vector3(8, 0, 0);
             human.Slot = 0;
             Give(w, human);
-            _ = Run(
-                w,
-                0.6f,
-                (x, i) =>
-                    checker.Command = new PlayerCommand { Check = i == 0, Move = Vector2.UnitX }
+            _ = Run(w, 0.6f, (x, i) =>
+                checker.Command = new PlayerCommand { Check = i == 0, Move = Vector2.UnitX }
             );
             Check(
                 human.Action == PlayerAction.Fallen
@@ -588,22 +559,18 @@ namespace StickAndPuck.Tests.Players.Checks
             Give(w, carrier);
             int downs = 0;
             bool wasDown = false;
-            List<MatchEvent> events = Run(
-                w,
-                3f,
-                (x, i) =>
+            List<MatchEvent> events = Run(w, 3f, (x, i) =>
+            {
+                carrier.Command = new PlayerCommand { Move = Vector2.UnitX };
+                human.Command = new PlayerCommand { Move = stick, Check = i > 0 && i % 8 == 0 };
+                bool down = carrier.Action == PlayerAction.Fallen;
+                if (down && !wasDown)
                 {
-                    carrier.Command = new PlayerCommand { Move = Vector2.UnitX };
-                    human.Command = new PlayerCommand { Move = stick, Check = i > 0 && i % 8 == 0 };
-                    bool down = carrier.Action == PlayerAction.Fallen;
-                    if (down && !wasDown)
-                    {
-                        downs++;
-                    }
-
-                    wasDown = down;
+                    downs++;
                 }
-            );
+
+                wasDown = down;
+            });
             List<CheckLanded> hits =
             [
                 .. events.OfType<CheckLanded>().Where(e => e.CheckerId == human.Id),
@@ -719,15 +686,11 @@ namespace StickAndPuck.Tests.Players.Checks
             Player human = Add(w, Side.Home, Vector3.Zero);
             Player behind = Add(w, Side.Away, new Vector3(-1.2f, 0, 0.3f));
             human.Slot = 0;
-            List<MatchEvent> events = Run(
-                w,
-                0.7f,
-                (x, i) =>
-                {
-                    human.Command = new PlayerCommand { Move = Vector2.UnitX, Check = i == 0 };
-                    behind.Command = default;
-                }
-            );
+            List<MatchEvent> events = Run(w, 0.7f, (x, i) =>
+            {
+                human.Command = new PlayerCommand { Move = Vector2.UnitX, Check = i == 0 };
+                behind.Command = default;
+            });
             Check(
                 !events.Exists(e => e is CheckLanded),
                 "a check never lands on an opponent behind the checker"
@@ -748,22 +711,17 @@ namespace StickAndPuck.Tests.Players.Checks
                     (CheckingModel.Recover - (CheckingModel.Buffer / 2)) / Game.Step,
                     MidpointRounding.ToEven
                 );
-            _ = Run(
-                w,
-                1f,
-                (x, i) =>
+            _ = Run(w, 1f, (x, i) =>
+            {
+                human.Command = new PlayerCommand { Check = i == 0 || i == pressAt };
+                float time = human.Action == PlayerAction.Check ? human.ActionTime : float.MaxValue;
+                if (time < last)
                 {
-                    human.Command = new PlayerCommand { Check = i == 0 || i == pressAt };
-                    float time =
-                        human.Action == PlayerAction.Check ? human.ActionTime : float.MaxValue;
-                    if (time < last)
-                    {
-                        starts++; // a check began, or began again straight after the last one
-                    }
-
-                    last = time;
+                    starts++; // a check began, or began again straight after the last one
                 }
-            );
+
+                last = time;
+            });
             Check(
                 starts == 2 && human.Action == PlayerAction.Check,
                 string.Create(

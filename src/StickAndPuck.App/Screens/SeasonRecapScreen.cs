@@ -38,9 +38,8 @@ namespace StickAndPuck.App.Screens
         {
             return
             [
-                new MenuItem(
-                    Text.Get(K.NewSeason),
-                    () => StartScreen.PickNewSeason(App, ask: false)
+                new MenuItem(Text.Get(K.NewSeason), () =>
+                    StartScreen.PickNewSeason(App, ask: false)
                 ),
                 new MenuItem(Text.Get(K.MainMenu), Back),
             ];

@@ -50,10 +50,8 @@ namespace StickAndPuck.Tests.Core
         public void ExtractedModelsMatchEmbeddedBytes()
         {
             string[] paths = new string[8];
-            _ = Parallel.For(
-                0,
-                paths.Length,
-                i => paths[i] = ResourceLoader.Extract(Assets.Skater)
+            _ = Parallel.For(0, paths.Length, i =>
+                paths[i] = ResourceLoader.Extract(Assets.Skater)
             );
             Check(
                 paths.All(p => string.Equals(p, paths[0], StringComparison.Ordinal)),

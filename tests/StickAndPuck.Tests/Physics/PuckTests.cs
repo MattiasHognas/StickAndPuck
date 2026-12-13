@@ -261,13 +261,10 @@ namespace StickAndPuck.Tests.Physics
             // a lifted puck high off the side glass drops back onto the ice
             Shoot(w, new Vector3(0, 0, 4), new Vector3(0, 6, 22));
             bool glass = false;
-            List<MatchEvent> ev = Run(
-                w,
-                3f,
-                each: x =>
-                    glass |=
-                        x.Puck.Position.Z > RinkSpec.HalfWidth - 0.1f
-                        && x.Puck.Position.Y > RinkSpec.BoardHeight
+            List<MatchEvent> ev = Run(w, 3f, each: x =>
+                glass |=
+                    x.Puck.Position.Z > RinkSpec.HalfWidth - 0.1f
+                    && x.Puck.Position.Y > RinkSpec.BoardHeight
             );
             Check(
                 glass && ev.Exists(e => e is PuckHitBoards),
@@ -283,8 +280,9 @@ namespace StickAndPuck.Tests.Physics
         public void BodyBlock()
         {
             World w = Make();
-            PlayerData skater =
-                WorldBuilder.Clubs[0].Roster.FirstOrDefault(p => p.Position != PlayingPosition.G)
+            PlayerData skater = WorldBuilder
+                .Clubs[0]
+                .Roster.FirstOrDefault(p => p.Position != PlayingPosition.G)
                 ?? new PlayerData { Position = PlayingPosition.D };
             Player block = w.AddPlayer(Side.Away, skater, new Vector3(5, 0, 0));
             Shoot(w, new Vector3(0, 0, 0), new Vector3(20, 0, 0));
@@ -361,33 +359,29 @@ namespace StickAndPuck.Tests.Physics
                 );
                 bool mouth = false;
                 Vector3 last = from;
-                List<MatchEvent> ev = Run(
-                    w,
-                    4f,
-                    each: x =>
+                List<MatchEvent> ev = Run(w, 4f, each: x =>
+                {
+                    Vector3 p = x.Puck.Position;
+                    for (int end = -1; end <= 1; end += 2)
                     {
-                        Vector3 p = x.Puck.Position;
-                        for (int end = -1; end <= 1; end += 2)
+                        if (
+                            end * last.X <= RinkSpec.GoalLineX
+                            && end * p.X > RinkSpec.GoalLineX
+                            && MathF.Abs(p.Z) < RinkSpec.NetWidth / 2
+                            && p.Y < RinkSpec.NetHeight
+                        )
                         {
-                            if (
-                                end * last.X <= RinkSpec.GoalLineX
-                                && end * p.X > RinkSpec.GoalLineX
-                                && MathF.Abs(p.Z) < RinkSpec.NetWidth / 2
-                                && p.Y < RinkSpec.NetHeight
-                            )
-                            {
-                                mouth = true;
-                            }
+                            mouth = true;
                         }
-
-                        if (!InsideRink(p) || p.Y < 0)
-                        {
-                            escapes++;
-                        }
-
-                        last = p;
                     }
-                );
+
+                    if (!InsideRink(p) || p.Y < 0)
+                    {
+                        escapes++;
+                    }
+
+                    last = p;
+                });
                 int g = ev.Count(e => e is GoalScored);
                 goals += g;
                 if (g > 0 && !mouth)

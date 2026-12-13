@@ -176,7 +176,7 @@ namespace StickAndPuck.App.AI.Tactics
         private static Player GetBackDefender(World world, List<Player> team, int end)
         {
             return team.Where(p => Roles.IsDefence(PositioningModel.RoleOf(world, p)))
-                    .MinBy(p => end * p.Position.X)
+                .MinBy(p => end * p.Position.X)
                 ?? default;
         }
 

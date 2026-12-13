@@ -157,36 +157,31 @@ namespace StickAndPuck.Tests.Players.Puck
             Give(w, a);
             a.Command = new PlayerCommand { Move = Vector2.UnitX };
             int got = -1;
-            List<MatchEvent> events = Run(
-                seeds,
-                w,
-                6f,
-                (x, i) =>
+            List<MatchEvent> events = Run(seeds, w, 6f, (x, i) =>
+            {
+                if (i == 90)
                 {
-                    if (i == 90)
+                    a.Command = new PlayerCommand
                     {
-                        a.Command = new PlayerCommand
-                        {
-                            Move = Vector2.Normalize(new Vector2(1, -0.4f)),
-                            Pass = true,
-                        };
-                    }
-
-                    if (got < 0 && x.Puck.Carrier == b.Id)
-                    {
-                        got = i;
-                    }
-
-                    if (got >= 0 && b.Slot == 0)
-                    {
-                        b.Command = new PlayerCommand
-                        {
-                            Move = Vector2.UnitX,
-                            Shoot = i >= got + 50 && i < got + 56,
-                        };
-                    }
+                        Move = Vector2.Normalize(new Vector2(1, -0.4f)),
+                        Pass = true,
+                    };
                 }
-            );
+
+                if (got < 0 && x.Puck.Carrier == b.Id)
+                {
+                    got = i;
+                }
+
+                if (got >= 0 && b.Slot == 0)
+                {
+                    b.Command = new PlayerCommand
+                    {
+                        Move = Vector2.UnitX,
+                        Shoot = i >= got + 50 && i < got + 56,
+                    };
+                }
+            });
             Check(
                 events.Exists(e => e is PassMade pass && pass.PasserId == a.Id),
                 "the carrier skates up ice and passes"
@@ -212,30 +207,23 @@ namespace StickAndPuck.Tests.Players.Puck
             Give(w, p);
             bool outside = false;
             float worst = 0;
-            _ = Run(
-                seeds,
-                w,
-                8f,
-                (x, i) =>
+            _ = Run(seeds, w, 8f, (x, i) =>
+            {
+                // sprint in circles, then straight into the side boards
+                float a = i * 0.05f;
+                p.Command = new PlayerCommand
                 {
-                    // sprint in circles, then straight into the side boards
-                    float a = i * 0.05f;
-                    p.Command = new PlayerCommand
-                    {
-                        Move =
-                            i < 300 ? new Vector2(SimMath.Cos(a), SimMath.Sin(a)) : Vector2.UnitY,
-                        Sprint = true,
-                    };
-                    Vector3 pk = x.Puck.Position;
-                    outside |=
-                        MathF.Abs(pk.Z) > RinkSpec.HalfWidth
-                        || MathF.Abs(pk.X) > RinkSpec.HalfLength;
-                    if (i is > 10 and < 300)
-                    {
-                        worst = Math.Max(worst, Vector3.Distance(pk, PuckHandling.Blade(p)));
-                    }
+                    Move = i < 300 ? new Vector2(SimMath.Cos(a), SimMath.Sin(a)) : Vector2.UnitY,
+                    Sprint = true,
+                };
+                Vector3 pk = x.Puck.Position;
+                outside |=
+                    MathF.Abs(pk.Z) > RinkSpec.HalfWidth || MathF.Abs(pk.X) > RinkSpec.HalfLength;
+                if (i is > 10 and < 300)
+                {
+                    worst = Math.Max(worst, Vector3.Distance(pk, PuckHandling.Blade(p)));
                 }
-            );
+            });
             Check(
                 w.Puck.Carrier == p.Id,
                 "a skater sprinting in circles and into the boards keeps the puck"
@@ -393,11 +381,8 @@ namespace StickAndPuck.Tests.Players.Puck
                     traits: new Traits { ShotPower = power }
                 );
                 Give(w, p);
-                List<MatchEvent> ev = Run(
-                    seeds,
-                    w,
-                    2f,
-                    (_, i) => Press(p, i, 0, shootFrom: 0, shootTo: holdSteps)
+                List<MatchEvent> ev = Run(seeds, w, 2f, (_, i) =>
+                    Press(p, i, 0, shootFrom: 0, shootTo: holdSteps)
                 );
                 return ev.OfType<ShotTaken>().FirstOrDefault()?.Speed ?? 0;
             }
@@ -439,11 +424,8 @@ namespace StickAndPuck.Tests.Players.Puck
                     );
                     Give(w, p);
                     p.Command = new PlayerCommand { Move = new Vector2(1, n % 2 == 0 ? 1 : -1) }; // pick a corner
-                    List<MatchEvent> ev = Run(
-                        seeds,
-                        w,
-                        2f,
-                        (_, i) => Press(p, i, 0, shootFrom: 0, shootTo: 6)
+                    List<MatchEvent> ev = Run(seeds, w, 2f, (_, i) =>
+                        Press(p, i, 0, shootFrom: 0, shootTo: 6)
                     );
                     if (ev.Exists(e => e is GoalScored))
                     {

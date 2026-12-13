@@ -28,10 +28,8 @@ namespace StickAndPuck.App.Network
                 new MenuItem(Text.Get(K.NetJoinGame), () => Flow.Push(new JoinWaitScreen(App))),
                 new MenuItem(Text.Get(K.NetAddress), () => { }, Lobby.Address),
                 new MenuItem(Text.Get(K.NetPort), () => { }, Lobby.PortText),
-                new MenuItem(
-                    Text.Get(K.NetDelay),
-                    Text.Format(K.NetDelaySteps, Lobby.Delay),
-                    d => Lobby.Delay = Math.Clamp(Lobby.Delay + d, 1, NetLobby.MaxDelay)
+                new MenuItem(Text.Get(K.NetDelay), Text.Format(K.NetDelaySteps, Lobby.Delay), d =>
+                    Lobby.Delay = Math.Clamp(Lobby.Delay + d, 1, NetLobby.MaxDelay)
                 ),
             ];
         }
@@ -65,19 +63,12 @@ namespace StickAndPuck.App.Network
         private void Host()
         {
             Flow.Push(
-                new TeamSelectScreen(
-                    App,
-                    Text.Get(K.NetPickHome),
-                    Maybe.None<ClubData>(),
-                    home =>
-                        Flow.Push(
-                            new TeamSelectScreen(
-                                App,
-                                Text.Get(K.NetPickAway),
-                                home,
-                                away => Flow.Push(new HostWaitScreen(App, home, away))
-                            )
+                new TeamSelectScreen(App, Text.Get(K.NetPickHome), Maybe.None<ClubData>(), home =>
+                    Flow.Push(
+                        new TeamSelectScreen(App, Text.Get(K.NetPickAway), home, away =>
+                            Flow.Push(new HostWaitScreen(App, home, away))
                         )
+                    )
                 )
             );
         }

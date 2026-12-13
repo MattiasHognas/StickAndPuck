@@ -45,9 +45,8 @@ namespace StickAndPuck.App.Screens
             if (decided)
             {
                 items.Add(
-                    new MenuItem(
-                        SeasonEnd.Label(App, K.Trophy),
-                        () => Flow.Push(SeasonEnd.Screen(App))
+                    new MenuItem(SeasonEnd.Label(App, K.Trophy), () =>
+                        Flow.Push(SeasonEnd.Screen(App))
                     )
                 );
             }
@@ -56,9 +55,8 @@ namespace StickAndPuck.App.Screens
                 new MenuItem(Text.Get(K.TableItem), () => Flow.Replace(new StandingsScreen(App)))
             );
             items.Add(
-                new MenuItem(
-                    Text.Get(K.SeasonStats),
-                    () => Flow.Replace(new SeasonStatsScreen(App))
+                new MenuItem(Text.Get(K.SeasonStats), () =>
+                    Flow.Replace(new SeasonStatsScreen(App))
                 )
             );
             items.Add(new MenuItem(Text.Get(K.MainMenu), Back));

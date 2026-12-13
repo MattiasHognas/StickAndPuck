@@ -137,8 +137,7 @@ namespace StickAndPuck.Tests.Core
                         return;
                     }
 
-                    JsonTypeInfo info =
-                        context.GetTypeInfo(type)
+                    JsonTypeInfo info = context.GetTypeInfo(type)
                         ?? throw new InvalidOperationException(
                             $"Missing generated contract for {type}"
                         );

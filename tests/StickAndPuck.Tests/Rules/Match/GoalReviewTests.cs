@@ -162,8 +162,8 @@ namespace StickAndPuck.Tests.Rules.Match
                 "the puck in: GOAL UNDER REVIEW, play stopped and the score untouched"
             );
             ev = Run(w, systems, GoalReview.QuickSeconds + 0.2f, hold);
-            GoalScored goal =
-                ev.OfType<GoalScored>().FirstOrDefault() ?? new(0, Side.Away, -1, default, 0);
+            GoalScored goal = ev.OfType<GoalScored>().FirstOrDefault()
+                ?? new(0, Side.Away, -1, default, 0);
             Check(
                 Count<GoalScored>(ev) == 1
                     && goal.Side == Side.Home
@@ -188,8 +188,7 @@ namespace StickAndPuck.Tests.Rules.Match
             _ = Run(w, systems, 0.6f, hold); // the screen settles on the goalie first
             _ = Shoot(w, Side.Home);
             List<MatchEvent> ev = Run(w, systems, GoalReview.LongSeconds + 0.5f, hold);
-            GoalDisallowed off =
-                ev.OfType<GoalDisallowed>().FirstOrDefault()
+            GoalDisallowed off = ev.OfType<GoalDisallowed>().FirstOrDefault()
                 ?? new(0, Side.Away, -1, default, ReviewCall.Offside, Challenged: true);
             Check(
                 Count<GoalUnderReview>(ev) == 1
@@ -329,16 +328,11 @@ namespace StickAndPuck.Tests.Rules.Match
                     && GoalReview.Asking(w).Is(s => s == Side.Away),
                 "an attacker in the crease off the goalie: the review lets it stand, and the away coach is asked"
             );
-            ev = Run(
-                w,
-                systems,
-                GoalReview.ChallengeSeconds + 0.3f,
-                world =>
-                {
-                    hold(world);
-                    human.Command = human.Command with { Pass = true };
-                }
-            );
+            ev = Run(w, systems, GoalReview.ChallengeSeconds + 0.3f, world =>
+            {
+                hold(world);
+                human.Command = human.Command with { Pass = true };
+            });
             Check(
                 ev.OfType<CoachChallenged>()
                     .Any(c => c.Side == Side.Away && c.Call == ReviewCall.GoalieInterference)
@@ -363,16 +357,11 @@ namespace StickAndPuck.Tests.Rules.Match
             _ = Shoot(w, Side.Home);
             _ = Run(w, systems, GoalReview.QuickSeconds + 0.3f, hold);
             Check(GoalReview.Asking(w).Is(s => s == Side.Away), "the away coach is asked");
-            List<MatchEvent> ev = Run(
-                w,
-                systems,
-                GoalReview.ChallengeSeconds + 0.5f,
-                world =>
-                {
-                    hold(world);
-                    human.Command = human.Command with { Shoot = true };
-                }
-            );
+            List<MatchEvent> ev = Run(w, systems, GoalReview.ChallengeSeconds + 0.5f, world =>
+            {
+                hold(world);
+                human.Command = human.Command with { Shoot = true };
+            });
             Check(
                 ev.OfType<CoachChallenged>().Any(c => c.Call == ReviewCall.Offside)
                     && Count<GoalScored>(ev) == 1
@@ -403,16 +392,11 @@ namespace StickAndPuck.Tests.Rules.Match
             Check(OffsideRule.MissedOffside(w, Side.Home), "the missed entry is on record");
             _ = Shoot(w, Side.Home);
             _ = Run(w, systems, GoalReview.QuickSeconds + 0.3f, hold);
-            List<MatchEvent> ev = Run(
-                w,
-                systems,
-                GoalReview.ChallengeSeconds + 0.3f,
-                world =>
-                {
-                    hold(world);
-                    human.Command = human.Command with { Shoot = true };
-                }
-            );
+            List<MatchEvent> ev = Run(w, systems, GoalReview.ChallengeSeconds + 0.3f, world =>
+            {
+                hold(world);
+                human.Command = human.Command with { Shoot = true };
+            });
             Check(
                 ev.OfType<GoalDisallowed>().Any(d => d.Challenged && d.Call == ReviewCall.Offside)
                     && w.Match.Score[0] == 0,
