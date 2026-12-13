@@ -98,20 +98,14 @@ namespace StickAndPuck.App.Screens
                     value: Text.Format(K.PeriodMinutes, Prefs.PeriodMinutes),
                     change: Period
                 ),
-                new MenuItem(
-                    Text.Get(K.SimThisGame),
-                    value: OnOff(s.SimGame),
-                    change: _ => Set(s with { SimGame = !s.SimGame })
+                new MenuItem(Text.Get(K.SimThisGame), value: OnOff(s.SimGame), change: _ =>
+                    Set(s with { SimGame = !s.SimGame })
                 ),
-                new MenuItem(
-                    Text.Get(K.AutoDeke),
-                    value: OnOff(s.AutoDeke),
-                    change: _ => Set(s with { AutoDeke = !s.AutoDeke })
+                new MenuItem(Text.Get(K.AutoDeke), value: OnOff(s.AutoDeke), change: _ =>
+                    Set(s with { AutoDeke = !s.AutoDeke })
                 ),
-                new MenuItem(
-                    Text.Get(K.OneTimers),
-                    value: OnOff(s.OneTimers),
-                    change: _ => Set(s with { OneTimers = !s.OneTimers })
+                new MenuItem(Text.Get(K.OneTimers), value: OnOff(s.OneTimers), change: _ =>
+                    Set(s with { OneTimers = !s.OneTimers })
                 ),
             ];
         }
@@ -127,10 +121,8 @@ namespace StickAndPuck.App.Screens
                     change: Player2
                 ),
                 new MenuItem(Text.Get(K.KeyMapping), () => Flow.Push(new KeyMappingScreen(App))),
-                new MenuItem(
-                    Text.Get(K.ControlMarker),
-                    value: OnOff(s.ControlMarker),
-                    change: _ => Set(s with { ControlMarker = !s.ControlMarker })
+                new MenuItem(Text.Get(K.ControlMarker), value: OnOff(s.ControlMarker), change: _ =>
+                    Set(s with { ControlMarker = !s.ControlMarker })
                 ),
             ];
         }
@@ -139,50 +131,32 @@ namespace StickAndPuck.App.Screens
         {
             return
             [
-                new MenuItem(
-                    Text.Get(K.CameraZoom),
-                    value: OnOff(s.CameraZoom),
-                    change: _ => Set(s with { CameraZoom = !s.CameraZoom })
+                new MenuItem(Text.Get(K.CameraZoom), value: OnOff(s.CameraZoom), change: _ =>
+                    Set(s with { CameraZoom = !s.CameraZoom })
                 ),
-                new MenuItem(
-                    Text.Get(K.Lighting),
-                    value: Text.Get(LightingText(s)),
-                    change: d => Set(s with { Lighting = Cycle(s.Lighting, d) })
+                new MenuItem(Text.Get(K.Lighting), value: Text.Get(LightingText(s)), change: d =>
+                    Set(s with { Lighting = Cycle(s.Lighting, d) })
                 ),
-                new MenuItem(
-                    Text.Get(K.SwapKits),
-                    value: OnOff(s.SwapKits),
-                    change: _ => Set(s with { SwapKits = !s.SwapKits })
+                new MenuItem(Text.Get(K.SwapKits), value: OnOff(s.SwapKits), change: _ =>
+                    Set(s with { SwapKits = !s.SwapKits })
                 ),
-                new MenuItem(
-                    Text.Get(K.Benches),
-                    value: OnOff(s.Benches),
-                    change: _ => Set(s with { Benches = !s.Benches })
+                new MenuItem(Text.Get(K.Benches), value: OnOff(s.Benches), change: _ =>
+                    Set(s with { Benches = !s.Benches })
                 ),
-                new MenuItem(
-                    Text.Get(K.Supporters),
-                    value: OnOff(s.Supporters),
-                    change: _ => Set(s with { Supporters = !s.Supporters })
+                new MenuItem(Text.Get(K.Supporters), value: OnOff(s.Supporters), change: _ =>
+                    Set(s with { Supporters = !s.Supporters })
                 ),
-                new MenuItem(
-                    Text.Get(K.OverallVolume),
-                    value: Tenths(s.OverallVolume),
-                    change: d => Set(s with { OverallVolume = Step(s.OverallVolume, d) })
+                new MenuItem(Text.Get(K.OverallVolume), value: Tenths(s.OverallVolume), change: d =>
+                    Set(s with { OverallVolume = Step(s.OverallVolume, d) })
                 ),
-                new MenuItem(
-                    Text.Get(K.EffectsVolume),
-                    value: Tenths(s.EffectsVolume),
-                    change: d => Set(s with { EffectsVolume = Step(s.EffectsVolume, d) })
+                new MenuItem(Text.Get(K.EffectsVolume), value: Tenths(s.EffectsVolume), change: d =>
+                    Set(s with { EffectsVolume = Step(s.EffectsVolume, d) })
                 ),
-                new MenuItem(
-                    Text.Get(K.MusicVolume),
-                    value: Tenths(s.MusicVolume),
-                    change: d => Set(s with { MusicVolume = Step(s.MusicVolume, d) })
+                new MenuItem(Text.Get(K.MusicVolume), value: Tenths(s.MusicVolume), change: d =>
+                    Set(s with { MusicVolume = Step(s.MusicVolume, d) })
                 ),
-                new MenuItem(
-                    Text.Get(K.Language),
-                    value: Text.NameOf(s.Language),
-                    change: d => Set(s with { Language = Cycle(s.Language, d) })
+                new MenuItem(Text.Get(K.Language), value: Text.NameOf(s.Language), change: d =>
+                    Set(s with { Language = Cycle(s.Language, d) })
                 ),
             ];
         }
@@ -191,20 +165,14 @@ namespace StickAndPuck.App.Screens
         {
             return
             [
-                new MenuItem(
-                    Text.Get(K.FpsLine),
-                    value: OnOff(s.FpsLine),
-                    change: _ => Set(s with { FpsLine = !s.FpsLine })
+                new MenuItem(Text.Get(K.FpsLine), value: OnOff(s.FpsLine), change: _ =>
+                    Set(s with { FpsLine = !s.FpsLine })
                 ),
-                new MenuItem(
-                    Text.Get(K.MatchDebugLine),
-                    value: OnOff(s.MatchDebug),
-                    change: _ => Set(s with { MatchDebug = !s.MatchDebug })
+                new MenuItem(Text.Get(K.MatchDebugLine), value: OnOff(s.MatchDebug), change: _ =>
+                    Set(s with { MatchDebug = !s.MatchDebug })
                 ),
-                new MenuItem(
-                    Text.Get(K.LinesPanel),
-                    value: OnOff(s.LinesDebug),
-                    change: _ => Set(s with { LinesDebug = !s.LinesDebug })
+                new MenuItem(Text.Get(K.LinesPanel), value: OnOff(s.LinesDebug), change: _ =>
+                    Set(s with { LinesDebug = !s.LinesDebug })
                 ),
             ];
         }

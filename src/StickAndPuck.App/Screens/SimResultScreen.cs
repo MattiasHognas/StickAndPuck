@@ -20,9 +20,8 @@ namespace StickAndPuck.App.Screens
             if (crowned)
             {
                 items.Add(
-                    new MenuItem(
-                        SeasonEnd.Label(App, K.Champions),
-                        () => Flow.Replace(SeasonEnd.Screen(App))
+                    new MenuItem(SeasonEnd.Label(App, K.Champions), () =>
+                        Flow.Replace(SeasonEnd.Screen(App))
                     )
                 );
             }

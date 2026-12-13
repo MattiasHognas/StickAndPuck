@@ -37,9 +37,8 @@ namespace StickAndPuck.App.Screens
             if (App.Playoffs.Current.Is(p => p.IsDone))
             {
                 items.Add(
-                    new MenuItem(
-                        SeasonEnd.Label(App, K.Champions),
-                        () => Flow.Replace(SeasonEnd.Screen(App))
+                    new MenuItem(SeasonEnd.Label(App, K.Champions), () =>
+                        Flow.Replace(SeasonEnd.Screen(App))
                     )
                 );
             }
@@ -65,9 +64,8 @@ namespace StickAndPuck.App.Screens
             }
 
             items.Add(
-                new MenuItem(
-                    Text.Get(K.SeasonStats),
-                    () => Flow.Replace(new SeasonStatsScreen(App))
+                new MenuItem(Text.Get(K.SeasonStats), () =>
+                    Flow.Replace(new SeasonStatsScreen(App))
                 )
             );
             items.Add(new MenuItem(Text.Get(K.MainMenu), Back));
@@ -80,9 +78,8 @@ namespace StickAndPuck.App.Screens
             if (run.Champion)
             {
                 items.Add(
-                    new MenuItem(
-                        Text.Get(K.Trophy),
-                        () => Flow.Replace(TrophyScreen.Arcade(App, run))
+                    new MenuItem(Text.Get(K.Trophy), () =>
+                        Flow.Replace(TrophyScreen.Arcade(App, run))
                     )
                 );
             }
@@ -106,9 +103,8 @@ namespace StickAndPuck.App.Screens
                     (plan.Mode.TryGet(out IGameMode played) && played is ExhibitionMode exhibition)
                         ?
                         [
-                            new MenuItem(
-                                Text.Get(K.PlayAgain),
-                                () => Flow.PlayMode(exhibition, plan.Picks)
+                            new MenuItem(Text.Get(K.PlayAgain), () =>
+                                Flow.PlayMode(exhibition, plan.Picks)
                             ),
                             new MenuItem(Text.Get(K.MainMenu), Back),
                         ]

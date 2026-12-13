@@ -93,10 +93,8 @@ namespace StickAndPuck.Tests.Rules.Match
                 !TimeOuts.Call(w, Side.Away),
                 "the away club cannot call one while the home time-out runs"
             );
-            List<MatchEvent> events = Run(
-                w,
-                MatchTuning.TimeOutSeconds + 5,
-                x => x.Match.Phase == MatchPhase.Faceoff
+            List<MatchEvent> events = Run(w, MatchTuning.TimeOutSeconds + 5, x =>
+                x.Match.Phase == MatchPhase.Faceoff
             );
             Check(
                 !events.OfType<TimeOutCalled>().Any()

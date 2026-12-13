@@ -12,9 +12,9 @@ namespace StickAndPuck.App.Core.Dev
         public World Create(IReadOnlyList<ClubData> clubs, Settings settings, AppState app)
         {
             World world = new(Scenes.DefaultSetup(clubs), settings);
-            PlayerData skater =
-                world.Setup.Home.Roster.FirstOrDefault(p => p.Position != PlayingPosition.G)
-                ?? new PlayerData { Position = PlayingPosition.C };
+            PlayerData skater = world.Setup.Home.Roster.FirstOrDefault(p =>
+                p.Position != PlayingPosition.G
+            ) ?? new PlayerData { Position = PlayingPosition.C };
             Player p = world.AddPlayer(Side.Home, skater, new Vector3(0, 0, 3));
             p.Slot = 0;
             world.Puck.Carrier = p.Id;

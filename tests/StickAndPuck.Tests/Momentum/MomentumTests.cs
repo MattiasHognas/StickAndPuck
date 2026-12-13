@@ -49,17 +49,15 @@ namespace StickAndPuck.Tests.Momentum
         // the match rules, the bench, fights and momentum; nobody skates on their own
         private static ISystem[] Systems(World world)
         {
-            return Sets.GetValue(
-                world,
-                _ =>
-                    [
-                        new LinesSystem(),
-                        new PuckPhysics(),
-                        new MatchRules(),
-                        new PenaltyRules(),
-                        new FightSystem(),
-                        new MomentumSystem(),
-                    ]
+            return Sets.GetValue(world, _ =>
+                [
+                    new LinesSystem(),
+                    new PuckPhysics(),
+                    new MatchRules(),
+                    new PenaltyRules(),
+                    new FightSystem(),
+                    new MomentumSystem(),
+                ]
             );
         }
 

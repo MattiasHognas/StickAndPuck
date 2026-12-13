@@ -79,9 +79,8 @@ namespace StickAndPuck.App.AI.Positioning.Dev
 
             if (MatchFlow.IsRunning(world))
             {
-                DeadPuck(
-                    world,
-                    () => MatchFlow.Whistle(world, MatchFlow.NearestDot(world.Puck.Position))
+                DeadPuck(world, () =>
+                    MatchFlow.Whistle(world, MatchFlow.NearestDot(world.Puck.Position))
                 );
                 return;
             }

@@ -202,17 +202,13 @@ namespace StickAndPuck.Tests.Rules.Match
 
             Check(Halves(), "every skater lines up in their own half");
             float clock = w.Match.Clock;
-            List<MatchEvent> events = RunFor(
-                w,
-                0.5f,
-                x =>
+            List<MatchEvent> events = RunFor(w, 0.5f, x =>
+            {
+                foreach (Player p in x.Players)
                 {
-                    foreach (Player p in x.Players)
-                    {
-                        p.Position += new Vector3(0.1f, 0, 0);
-                    }
+                    p.Position += new Vector3(0.1f, 0, 0);
                 }
-            );
+            });
             Check(
                 w.Players.All(p => p.Velocity == Vector3.Zero)
                     && Halves()
@@ -518,10 +514,8 @@ namespace StickAndPuck.Tests.Rules.Match
             _ = Run(w, x => x.Match.Phase == MatchPhase.Play);
             Player g = w.OnIce(Side.Away).First(p => p.IsGoalie);
             w.Puck.Carrier = g.Id;
-            List<MatchEvent> ev = RunFor(
-                w,
-                MatchTuning.FreezeSeconds + 0.1f,
-                x => x.Puck.Position = g.Position
+            List<MatchEvent> ev = RunFor(w, MatchTuning.FreezeSeconds + 0.1f, x =>
+                x.Puck.Position = g.Position
             );
             Check(
                 ev.Exists(e => e is WhistleBlown) && w.Match.Phase == MatchPhase.Stopped,

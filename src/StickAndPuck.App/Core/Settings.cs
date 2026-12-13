@@ -93,21 +93,27 @@ namespace StickAndPuck.App.Core
             s = ApplyFlags(
                 s,
                 ("SAP_CAMERA_ZOOM", (settings, zoom) => settings with { CameraZoom = zoom }),
-                (
-                    "SAP_CONTROL_MARKER",
-                    (settings, marker) => settings with { ControlMarker = marker }
+                ("SAP_CONTROL_MARKER", (settings, marker) =>
+                    settings with
+                    {
+                        ControlMarker = marker,
+                    }
                 ),
                 ("SAP_SIM_GAME", (settings, sim) => settings with { SimGame = sim }),
                 ("SAP_AUTO_DEKE", (settings, deke) => settings with { AutoDeke = deke }),
-                (
-                    "SAP_ONE_TIMERS",
-                    (settings, oneTimers) => settings with { OneTimers = oneTimers }
+                ("SAP_ONE_TIMERS", (settings, oneTimers) =>
+                    settings with
+                    {
+                        OneTimers = oneTimers,
+                    }
                 ),
                 ("SAP_SWAP_KITS", (settings, swap) => settings with { SwapKits = swap }),
                 ("SAP_BENCHES", (settings, benches) => settings with { Benches = benches }),
-                (
-                    "SAP_SUPPORTERS",
-                    (settings, supporters) => settings with { Supporters = supporters }
+                ("SAP_SUPPORTERS", (settings, supporters) =>
+                    settings with
+                    {
+                        Supporters = supporters,
+                    }
                 ),
                 ("SAP_FPS", (settings, fps) => settings with { FpsLine = fps }),
                 ("SAP_MATCH_DEBUG", (settings, match) => settings with { MatchDebug = match }),

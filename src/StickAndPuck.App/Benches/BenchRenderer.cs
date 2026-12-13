@@ -110,14 +110,12 @@ namespace StickAndPuck.App.Benches
 
         private int Find(int model, string prefix, string name)
         {
-            return Array.FindIndex(
-                clips[model],
-                a =>
-                    string.Equals(
-                        a.NameToString(),
-                        $"{prefix}_{name}",
-                        StringComparison.OrdinalIgnoreCase
-                    )
+            return Array.FindIndex(clips[model], a =>
+                string.Equals(
+                    a.NameToString(),
+                    $"{prefix}_{name}",
+                    StringComparison.OrdinalIgnoreCase
+                )
             );
         }
 

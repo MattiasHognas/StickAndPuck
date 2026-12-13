@@ -49,9 +49,10 @@ namespace StickAndPuck.App.Screens
         /// <summary>Reads settings <see cref="ToJson"/> wrote.</summary>
         public static ScreenPrefs FromJson(string json)
         {
-            ScreenPrefs prefs =
-                JsonSerializer.Deserialize(json, SaveJsonContext.Default.ScreenPrefs)
-                ?? new ScreenPrefs();
+            ScreenPrefs prefs = JsonSerializer.Deserialize(
+                json,
+                SaveJsonContext.Default.ScreenPrefs
+            ) ?? new ScreenPrefs();
             return OldVolume(json).TryGet(out float volume)
                 ? prefs with
                 {

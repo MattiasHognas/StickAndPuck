@@ -198,11 +198,7 @@ namespace StickAndPuck.App.Camera
             {
                 // the flyover's close-up stays on the home squad and keeps the camera inside the near
                 // boards: a skater close to them would put the camera in the near stands
-                spot = p with
-                {
-                    Y = Chest,
-                    Z = flying ? Math.Min(p.Z, NearestWarmupZ) : p.Z,
-                };
+                spot = p with { Y = Chest, Z = flying ? Math.Min(p.Z, NearestWarmupZ) : p.Z };
                 return Shot.Warmup;
             }
             return Shot.None;

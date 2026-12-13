@@ -122,48 +122,23 @@ namespace StickAndPuck.Tests.Season.Injuries
         public void SystemDrawsEachEventType()
         {
             // the system's draws, each trial a fresh match stream
-            double check = Rate(
-                InjuryCause.Check,
-                (w, victim, checker) =>
-                    new CheckLanded(w.Time, checker.Side, checker.Id, victim.Position, 2f)
+            double check = Rate(InjuryCause.Check, (w, victim, checker) =>
+                new CheckLanded(w.Time, checker.Side, checker.Id, victim.Position, 2f)
             );
-            double soft = Rate(
-                InjuryCause.Check,
-                (w, victim, checker) =>
-                    new CheckLanded(w.Time, checker.Side, checker.Id, victim.Position, 1f)
+            double soft = Rate(InjuryCause.Check, (w, victim, checker) =>
+                new CheckLanded(w.Time, checker.Side, checker.Id, victim.Position, 1f)
             );
-            double slap = Rate(
-                InjuryCause.BlockedShot,
-                (w, victim, _) =>
-                    new ShotBlocked(
-                        w.Time,
-                        victim.Side,
-                        victim.Id,
-                        victim.Position,
-                        30f,
-                        Slap: true
-                    )
+            double slap = Rate(InjuryCause.BlockedShot, (w, victim, _) =>
+                new ShotBlocked(w.Time, victim.Side, victim.Id, victim.Position, 30f, Slap: true)
             );
-            double wrist = Rate(
-                InjuryCause.BlockedShot,
-                (w, victim, _) =>
-                    new ShotBlocked(
-                        w.Time,
-                        victim.Side,
-                        victim.Id,
-                        victim.Position,
-                        30f,
-                        Slap: false
-                    )
+            double wrist = Rate(InjuryCause.BlockedShot, (w, victim, _) =>
+                new ShotBlocked(w.Time, victim.Side, victim.Id, victim.Position, 30f, Slap: false)
             );
-            double punch = Rate(
-                InjuryCause.Fight,
-                (w, victim, checker) =>
-                {
-                    checker.Begin(PlayerAction.Fight);
-                    return new CheckLanded(w.Time, checker.Side, checker.Id, victim.Position, 1f);
-                }
-            );
+            double punch = Rate(InjuryCause.Fight, (w, victim, checker) =>
+            {
+                checker.Begin(PlayerAction.Fight);
+                return new CheckLanded(w.Time, checker.Side, checker.Id, victim.Position, 1f);
+            });
             Near(check, InjuryModel.Check(2f, 1), "a hard check");
             Near(slap, InjuryModel.Block(slap: true, 30f, 1), "a blocked slap shot");
             Near(punch, InjuryModel.Punch(1f, 1), "a landed punch");
@@ -334,10 +309,7 @@ namespace StickAndPuck.Tests.Season.Injuries
         public void LinesWithoutTheInjuredPlayer()
         {
             // a club without spares (W86, SpareTests): the players behind move up
-            ClubData club = WorldBuilder.DefaultSetup.Home with
-            {
-                Spares = [],
-            };
+            ClubData club = WorldBuilder.DefaultSetup.Home with { Spares = [] };
             PlayerData firstLeft = club.Roster.First(p => p.Position == PlayingPosition.LW);
             PlayerData secondLeft = club
                 .Roster.Where(p => p.Position == PlayingPosition.LW)
@@ -509,11 +481,10 @@ namespace StickAndPuck.Tests.Season.Injuries
                 ),
                 "the replay rebuilds the clubs without him"
             );
-            ReplaySetup old =
-                JsonSerializer.Deserialize(
-                    json.Replace("\"absent\":", "\"unused\":", StringComparison.Ordinal),
-                    ReplayJsonContext.Default.ReplaySetup
-                ) ?? throw new InvalidOperationException("old replay setup did not read");
+            ReplaySetup old = JsonSerializer.Deserialize(
+                json.Replace("\"absent\":", "\"unused\":", StringComparison.Ordinal),
+                ReplayJsonContext.Default.ReplaySetup
+            ) ?? throw new InvalidOperationException("old replay setup did not read");
             Check(old.Absent.Count == 0, "an older replay reads with everyone dressed");
 
             SeasonSave.Write(season, path);

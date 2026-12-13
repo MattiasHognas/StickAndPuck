@@ -148,27 +148,23 @@ namespace StickAndPuck.Tests.Lines
             Player idle = w.OnIce(Side.Away).First(p => !p.IsGoalie);
             Player bench = w.Players.First(p => !p.OnIce && !p.IsGoalie);
             bench.Energy = 0.5f;
-            Run(
-                w,
-                10,
-                world =>
+            Run(w, 10, world =>
+            {
+                skater.Command = new PlayerCommand
                 {
-                    skater.Command = new PlayerCommand
+                    Move = new Vector2(SimMath.Sin(world.Time), SimMath.Cos(world.Time)),
+                    Sprint = true,
+                };
+                foreach (Player p in world.Players)
+                {
+                    if (p.OnIce && p != skater)
                     {
-                        Move = new Vector2(SimMath.Sin(world.Time), SimMath.Cos(world.Time)),
-                        Sprint = true,
-                    };
-                    foreach (Player p in world.Players)
-                    {
-                        if (p.OnIce && p != skater)
-                        {
-                            p.Command = default;
-                        }
+                        p.Command = default;
                     }
-
-                    SetEnergy(world.Players.Where(p => p.OnIce && p != skater && p != idle), 1f); // nobody else changes
                 }
-            );
+
+                SetEnergy(world.Players.Where(p => p.OnIce && p != skater && p != idle), 1f); // nobody else changes
+            });
             Check(
                 skater.Energy < idle.Energy - 0.05f && idle.Energy < 1f,
                 string.Create(
@@ -283,16 +279,12 @@ namespace StickAndPuck.Tests.Lines
             Phase(w, MatchPhase.Play);
             List<Player> first = [.. Must(Bench.SquadOf(w, Side.Home)).Lines[0].Members];
             int end = FaceoffFormation.DefendedEnd(w.Match, Side.Home);
-            Run(
-                w,
-                3,
-                world =>
-                {
-                    SetEnergy(first, 0.4f);
-                    world.Puck.Position = new Vector3(end * 20f, 0, 0);
-                    world.Puck.Carrier = -1;
-                }
-            );
+            Run(w, 3, world =>
+            {
+                SetEnergy(first, 0.4f);
+                world.Puck.Position = new Vector3(end * 20f, 0, 0);
+                world.Puck.Carrier = -1;
+            });
             Check(
                 first.TrueForAll(p => p.OnIce) && !Bench.IsChanging(w, Side.Home),
                 "a tired line stays on while the puck is in its own zone"
@@ -360,16 +352,12 @@ namespace StickAndPuck.Tests.Lines
             PuckUpIce(w, Side.Home);
             List<Player> line = [.. Must(Bench.SquadOf(w, Side.Home)).Lines[0].Members];
             List<Player> away = [.. Must(Bench.SquadOf(w, Side.Away)).Lines[0].Members];
-            Run(
-                w,
-                3,
-                world =>
-                {
-                    SetEnergy(line, 0.3f);
-                    SetEnergy(away, 0.3f);
-                    PuckUpIce(world, Side.Home);
-                }
-            );
+            Run(w, 3, world =>
+            {
+                SetEnergy(line, 0.3f);
+                SetEnergy(away, 0.3f);
+                PuckUpIce(world, Side.Home);
+            });
             Check(
                 line.TrueForAll(p => p.OnIce),
                 "manual: the human's tired line waits for the button"
@@ -594,17 +582,13 @@ namespace StickAndPuck.Tests.Lines
             PuckUpIce(w, Side.Home);
             SetEnergy(w.OnIce(Side.Home).Where(p => !p.IsGoalie), 0.3f);
             bool alwaysSix = true;
-            Run(
-                w,
-                12,
-                world =>
-                {
-                    PuckUpIce(world, Side.Home);
-                    alwaysSix &=
-                        world.OnIce(Side.Home).Where(p => !p.IsGoalie).Take(7).Count() == 6
-                        && !goalie.OnIce;
-                }
-            );
+            Run(w, 12, world =>
+            {
+                PuckUpIce(world, Side.Home);
+                alwaysSix &=
+                    world.OnIce(Side.Home).Where(p => !p.IsGoalie).Take(7).Count() == 6
+                    && !goalie.OnIce;
+            });
             Check(alwaysSix, "line changes on the fly keep six out and the net empty");
             Phase(w, MatchPhase.Stopped);
             _ = Run(w, 0.1f);

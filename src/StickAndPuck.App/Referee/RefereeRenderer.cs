@@ -49,14 +49,12 @@ namespace StickAndPuck.App.Referee
 
         private int Find(string name)
         {
-            return Array.FindIndex(
-                clips,
-                a =>
-                    string.Equals(
-                        a.NameToString(),
-                        $"referee_{name}",
-                        StringComparison.OrdinalIgnoreCase
-                    )
+            return Array.FindIndex(clips, a =>
+                string.Equals(
+                    a.NameToString(),
+                    $"referee_{name}",
+                    StringComparison.OrdinalIgnoreCase
+                )
             );
         }
 

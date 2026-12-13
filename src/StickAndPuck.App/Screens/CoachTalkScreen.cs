@@ -27,9 +27,8 @@ namespace StickAndPuck.App.Screens
         {
             return
             [
-                .. Tones.Select(t => new MenuItem(
-                    Text.Get(Label(t)),
-                    () => Flow.PlaySeasonGameAfterTalk(t)
+                .. Tones.Select(t => new MenuItem(Text.Get(Label(t)), () =>
+                    Flow.PlaySeasonGameAfterTalk(t)
                 )),
             ];
         }
@@ -115,7 +114,7 @@ namespace StickAndPuck.App.Screens
             art.Left(coach, tx, top, art.Gold);
             int y = top + Line + 2;
             int left = TalkLines;
-            foreach (DressingRoomEntry said in PreGameTalkSources.Build(context).All)
+            foreach (DressingRoomEntry said in PreGameTalkSources.Build(context).All())
             {
                 foreach (string line in DressingRoomScreen.Wrap(art, said.Text, tw).Take(left))
                 {

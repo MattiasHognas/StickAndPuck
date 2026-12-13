@@ -22,9 +22,8 @@ namespace StickAndPuck.Tests.Rules.Match
 
         private static ISystem[] Systems(World world)
         {
-            return Sets.GetValue(
-                world,
-                _ => [new PuckPhysics(), new MatchRules(), new OffsideRule()]
+            return Sets.GetValue(world, _ =>
+                [new PuckPhysics(), new MatchRules(), new OffsideRule()]
             );
         }
 
@@ -156,7 +155,7 @@ namespace StickAndPuck.Tests.Rules.Match
             RuleSet custom = RuleChoice.Of(RulePreset.Shl).With(minor, "On").Resolve();
             Check(
                 custom is { FaceoffViolationMinor: true, Custom: true }
-                    && RuleRows.Shown.Contains(minor),
+                    && RuleRows.Shown().Contains(minor),
                 "the minor is a rule on the rules page that can be switched on for the SHL"
             );
         }

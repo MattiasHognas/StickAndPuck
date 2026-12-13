@@ -62,9 +62,8 @@ namespace StickAndPuck.App.Screens
             }
 
             items.Add(
-                new MenuItem(
-                    Text.Get(K.SeasonStats),
-                    () => Flow.Replace(new SeasonStatsScreen(App))
+                new MenuItem(Text.Get(K.SeasonStats), () =>
+                    Flow.Replace(new SeasonStatsScreen(App))
                 )
             );
             items.Add(new MenuItem(Text.Get(K.MainMenu), Back));

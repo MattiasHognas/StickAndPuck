@@ -19,9 +19,8 @@ namespace StickAndPuck.App.Screens
             [
                 SeasonEnd.RecapItem(App),
                 new MenuItem(Text.Get(K.Continue), Flow.Pop),
-                new MenuItem(
-                    Text.Get(K.SeasonStats),
-                    () => Flow.Replace(new SeasonStatsScreen(App))
+                new MenuItem(Text.Get(K.SeasonStats), () =>
+                    Flow.Replace(new SeasonStatsScreen(App))
                 ),
             ];
         }

@@ -16,9 +16,9 @@ namespace StickAndPuck.App.Goalie.Dev
         public World Create(IReadOnlyList<ClubData> clubs, Settings settings, AppState app)
         {
             World world = new(Scenes.DefaultSetup(clubs), settings);
-            PlayerData data =
-                world.Setup.Away.Roster.FirstOrDefault(p => p.Position == PlayingPosition.G)
-                ?? new PlayerData { Position = PlayingPosition.G };
+            PlayerData data = world.Setup.Away.Roster.FirstOrDefault(p =>
+                p.Position == PlayingPosition.G
+            ) ?? new PlayerData { Position = PlayingPosition.G };
             if (
                 int.TryParse(
                     Env.Get("SAP_GOALIE_REFLEXES"),
@@ -33,9 +33,9 @@ namespace StickAndPuck.App.Goalie.Dev
             Player g = world.AddPlayer(Side.Away, data, new Vector3(RinkSpec.GoalLineX - 1f, 0, 0));
             g.Heading = -MathF.PI / 2;
             // a home skater on the bench, clear of the puck, so the goals have someone to credit and play the horn
-            PlayerData skater =
-                world.Setup.Home.Roster.FirstOrDefault(p => p.Position != PlayingPosition.G)
-                ?? new PlayerData { Position = PlayingPosition.C };
+            PlayerData skater = world.Setup.Home.Roster.FirstOrDefault(p =>
+                p.Position != PlayingPosition.G
+            ) ?? new PlayerData { Position = PlayingPosition.C };
             world.AddPlayer(Side.Home, skater, Vector3.Zero).OnIce = false;
             world.Puck.Position = new Vector3(14, 0, 0);
             world.Dev.Goalie.Set(new GoalieDemo());

@@ -31,14 +31,12 @@ namespace StickAndPuck.App.Screens
             RuleSet preset = RuleSet.Of(Choice.Preset);
             List<MenuItem> items =
             [
-                new(
-                    Text.Get(K.Preset),
-                    value: rules.Name,
-                    change: d => Pick(Flow, Cycle(Choice.Preset, d))
+                new(Text.Get(K.Preset), value: rules.Name, change: d =>
+                    Pick(Flow, Cycle(Choice.Preset, d))
                 ),
             ];
             Maybe<string> group = Maybe.None<string>();
-            foreach (RuleRow row in RuleRows.Shown)
+            foreach (RuleRow row in RuleRows.Shown())
             {
                 if (!group.Is(g => string.Equals(row.Group, g, StringComparison.Ordinal)))
                 {

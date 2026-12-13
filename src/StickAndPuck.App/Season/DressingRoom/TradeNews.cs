@@ -18,7 +18,7 @@ namespace StickAndPuck.App.Season.DressingRoom
         public void Fill(DressingRoomContext context, DressingRoomReport report)
         {
             SeasonTrades trades = context.Season.Trades;
-            int open = trades.Open.Count;
+            int open = trades.Open().Count;
             if (open > 0)
             {
                 report.AddNews(

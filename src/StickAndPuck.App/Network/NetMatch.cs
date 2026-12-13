@@ -94,8 +94,7 @@ namespace StickAndPuck.App.Network
             ReplayHeader header;
             try
             {
-                header =
-                    JsonSerializer.Deserialize(json, ReplayJsonContext.Default.ReplayHeader)
+                header = JsonSerializer.Deserialize(json, ReplayJsonContext.Default.ReplayHeader)
                     ?? throw new JsonException("no header");
             }
             catch (JsonException e)

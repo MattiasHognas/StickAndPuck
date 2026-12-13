@@ -569,14 +569,12 @@ namespace StickAndPuck.Tests.Rules.Overtime
             );
 
             // nobody shoots: the period runs out scoreless
-            _ = Run(
-                w,
-                x =>
-                    x.Match.Phase
-                        is not MatchPhase.Play
-                            and not MatchPhase.Faceoff
-                            and not MatchPhase.Stopped
-                            and not MatchPhase.Goal
+            _ = Run(w, x =>
+                x.Match.Phase
+                    is not MatchPhase.Play
+                        and not MatchPhase.Faceoff
+                        and not MatchPhase.Stopped
+                        and not MatchPhase.Goal
             );
             Check(
                 (w.Match.Phase is MatchPhase.Overtime or MatchPhase.Intermission)
@@ -654,13 +652,11 @@ namespace StickAndPuck.Tests.Rules.Overtime
                 !so.Shots[0].Scored && w.Time - start >= OvertimeTuning.AttemptSeconds,
                 "standing still, the attempt runs out of time: a miss"
             );
-            _ = Run(
-                w,
-                x =>
-                    so.ShooterId >= 0
-                    && w.Players[so.ShooterId].Side == Side.Away
-                    && so.Shots.Count == 1
-                    && x.Puck.Live
+            _ = Run(w, x =>
+                so.ShooterId >= 0
+                && w.Players[so.ShooterId].Side == Side.Away
+                && so.Shots.Count == 1
+                && x.Puck.Live
             );
             Check(
                 w.Players[so.ShooterId].Slot < 0 && !w.Controlled(0).HasValue,

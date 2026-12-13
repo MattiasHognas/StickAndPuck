@@ -4,7 +4,7 @@
 
 ## Build and run
 
-Run commands from the repository root. Install a .NET SDK compatible with [global.json](../global.json), currently `11.0.100-rc.2.26504.105` (prerelease allowed, `latestFeature` roll-forward). The solution targets .NET 11 and C# 15. A graphical session with OpenGL is needed to play; [Testing](TESTING.md) covers running under Xvfb.
+Run commands from the repository root. Install a .NET SDK compatible with [global.json](../global.json), currently `11.0.100` (`latestFeature` roll-forward). The solution targets .NET 11 and C# 15. A graphical session with OpenGL is needed to play; [Testing](TESTING.md) covers running under Xvfb.
 
 ```sh
 dotnet build

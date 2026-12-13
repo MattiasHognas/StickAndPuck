@@ -154,39 +154,33 @@ namespace StickAndPuck.Tests.AI.Decisions
                 picks = 0,
                 differ = 0;
             long n = 0;
-            Play(
-                world,
-                systems,
-                4 * 60,
-                writes =>
+            Play(world, systems, 4 * 60, writes =>
+            {
+                if (n++ % 7 != 0)
                 {
-                    if (n++ % 7 != 0)
-                    {
-                        return;
-                    }
-
-                    foreach (Player p in world.Players.Where(o => o.OnIce && !o.IsGoalie))
-                    {
-                        for (int k = 0; k < 16; k++)
-                        {
-                            float a = k * MathF.Tau / 16f;
-                            Vector2 stick =
-                                new Vector2(SimMath.Cos(a), SimMath.Sin(a))
-                                * (k % 4 == 3 ? 0.2f : 1f);
-                            PlayerCommand keep = p.Command;
-                            p.Command = keep with { Move = stick };
-                            Maybe<Player> old = PuckHandling.PickReceiver(world, p);
-                            p.Command = keep;
-                            picks++;
-                            if (PuckHandling.PickReceiver(world, p, stick) != old)
-                            {
-                                differ++;
-                            }
-                        }
-                        (weighed, touched) = VerifyReceiverObservations(world, weighed, touched, p);
-                    }
+                    return;
                 }
-            );
+
+                foreach (Player p in world.Players.Where(o => o.OnIce && !o.IsGoalie))
+                {
+                    for (int k = 0; k < 16; k++)
+                    {
+                        float a = k * MathF.Tau / 16f;
+                        Vector2 stick =
+                            new Vector2(SimMath.Cos(a), SimMath.Sin(a)) * (k % 4 == 3 ? 0.2f : 1f);
+                        PlayerCommand keep = p.Command;
+                        p.Command = keep with { Move = stick };
+                        Maybe<Player> old = PuckHandling.PickReceiver(world, p);
+                        p.Command = keep;
+                        picks++;
+                        if (PuckHandling.PickReceiver(world, p, stick) != old)
+                        {
+                            differ++;
+                        }
+                    }
+                    (weighed, touched) = VerifyReceiverObservations(world, weighed, touched, p);
+                }
+            });
             check(
                 weighed >= 50 && touched == 0,
                 string.Create(
@@ -293,63 +287,58 @@ namespace StickAndPuck.Tests.AI.Decisions
                 meets = 0,
                 armed = 0,
                 oneTimers = 0;
-            Play(
-                world,
-                systems,
-                20 * 60,
-                step =>
+            Play(world, systems, 20 * 60, step =>
+            {
+                foreach ((int id, List<AiIntent> writes) in step.All)
                 {
-                    foreach ((int id, List<AiIntent> writes) in step.All)
+                    Player p = world.Players[id];
+                    dumps += Wrote(writes, AiLayer.Tactics, "dump") ? 1 : 0;
+
+                    if (Wrote(writes, AiLayer.Tactics, "dump: take it wide"))
                     {
-                        Player p = world.Players[id];
-                        dumps += Wrote(writes, AiLayer.Tactics, "dump") ? 1 : 0;
+                        wide++;
+                    }
 
-                        if (Wrote(writes, AiLayer.Tactics, "dump: take it wide"))
-                        {
-                            wide++;
-                        }
+                    if (!DumpCommandsStayedHeld(writes))
+                    {
+                        overDump++;
+                    }
 
-                        if (!DumpCommandsStayedHeld(writes))
-                        {
-                            overDump++;
-                        }
+                    bool contain = Wrote(writes, AiLayer.Defence, "contain");
+                    bool hit = Wrote(writes, AiLayer.Decisions, "line up a hit");
+                    if (contain)
+                    {
+                        contains++;
+                    }
 
-                        bool contain = Wrote(writes, AiLayer.Defence, "contain");
-                        bool hit = Wrote(writes, AiLayer.Decisions, "line up a hit");
-                        if (contain)
-                        {
-                            contains++;
-                        }
+                    if (hit)
+                    {
+                        hits++;
+                    }
 
-                        if (hit)
-                        {
-                            hits++;
-                        }
+                    if (contain && hit)
+                    {
+                        containHits++;
+                    }
 
-                        if (contain && hit)
-                        {
-                            containHits++;
-                        }
+                    if (!Wrote(writes, AiLayer.Decisions, "meet the pass"))
+                    {
+                        continue;
+                    }
 
-                        if (!Wrote(writes, AiLayer.Decisions, "meet the pass"))
-                        {
-                            continue;
-                        }
+                    meets++;
+                    bool oneTiming = Wrote(writes, AiLayer.Decisions, "one-timer");
+                    if (oneTiming)
+                    {
+                        oneTimers++;
+                    }
 
-                        meets++;
-                        bool oneTiming = Wrote(writes, AiLayer.Decisions, "one-timer");
-                        if (oneTiming)
-                        {
-                            oneTimers++;
-                        }
-
-                        if (p.Command.Pass || (p.Command.Shoot && !oneTiming))
-                        {
-                            armed++;
-                        }
+                    if (p.Command.Pass || (p.Command.Shoot && !oneTiming))
+                    {
+                        armed++;
                     }
                 }
-            );
+            });
             VerifyDumpShotCommands(
                 check,
                 dumps,
@@ -429,36 +418,31 @@ namespace StickAndPuck.Tests.AI.Decisions
                     special: true,
                     rules: true
                 );
-                Play(
-                    world,
-                    systems,
-                    4 * 60,
-                    step =>
+                Play(world, systems, 4 * 60, step =>
+                {
+                    foreach ((int id, List<AiIntent> writes) in step.All)
                     {
-                        foreach ((int id, List<AiIntent> writes) in step.All)
+                        if (world.Players[id].Side != kill)
                         {
-                            if (world.Players[id].Side != kill)
-                            {
-                                continue;
-                            }
+                            continue;
+                        }
 
-                            if (Wrote(writes, AiLayer.SpecialTeams, "kill clear"))
-                            {
-                                clears++;
-                            }
+                        if (Wrote(writes, AiLayer.SpecialTeams, "kill clear"))
+                        {
+                            clears++;
+                        }
 
-                            if (!OnlyHeldAfter(writes, AiLayer.SpecialTeams, "kill clear"))
-                            {
-                                over++;
-                            }
+                        if (!OnlyHeldAfter(writes, AiLayer.SpecialTeams, "kill clear"))
+                        {
+                            over++;
+                        }
 
-                            if (Wrote(writes, AiLayer.Decisions, "clear"))
-                            {
-                                ownClears++;
-                            }
+                        if (Wrote(writes, AiLayer.Decisions, "clear"))
+                        {
+                            ownClears++;
                         }
                     }
-                );
+                });
             }
             check(
                 clears >= 4 && over == 0 && ownClears == 0,

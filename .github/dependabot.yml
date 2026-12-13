@@ -1,0 +1,40 @@
+# Weekly dependency updates. Related packages are grouped so each ecosystem opens one PR per week.
+version: 2
+updates:
+  # NuGet: Directory.Packages.props, every .csproj and the local tools in dotnet-tools.json.
+  - package-ecosystem: nuget
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      # CSharpier.MsBuild (build) and the csharpier tool must stay on the same version.
+      csharpier:
+        patterns: ["CSharpier*", "csharpier"]
+      analyzers:
+        patterns: ["Meziantou.Analyzer", "SonarAnalyzer.CSharp", "Microsoft.CodeAnalysis*"]
+      nuget:
+        patterns: ["*"]
+
+  # .NET SDK pinned in global.json.
+  - package-ecosystem: dotnet-sdk
+    directory: /
+    schedule:
+      interval: weekly
+
+  # Playwright for the browser verification scripts.
+  - package-ecosystem: npm
+    directory: /tools/browser
+    schedule:
+      interval: weekly
+    groups:
+      npm:
+        patterns: ["*"]
+
+  # Actions used by .github/workflows.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      actions:
+        patterns: ["*"]

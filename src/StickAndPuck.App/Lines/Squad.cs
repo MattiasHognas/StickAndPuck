@@ -160,8 +160,7 @@ namespace StickAndPuck.App.Lines
             Maybe<Player> donor = Maybe.None<Player>();
             if (last != unit && last.Members.Count > 0)
             {
-                Player up =
-                    last.Members.FirstOrDefault(m => m.Data.Position == p.Data.Position)
+                Player up = last.Members.FirstOrDefault(m => m.Data.Position == p.Data.Position)
                     ?? last.Members[^1];
                 donor = up;
                 members[slot] = up;

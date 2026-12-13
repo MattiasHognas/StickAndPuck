@@ -1,4 +1,3 @@
-using System.Text.Json.Serialization;
 using StickAndPuck.App.Core;
 
 namespace StickAndPuck.App.Season.Trades
@@ -18,7 +17,9 @@ namespace StickAndPuck.App.Season.Trades
         public IList<Trade> Deals { get; set; } = [];
 
         /// <summary>Gets the offers still waiting for an answer.</summary>
-        [JsonIgnore]
-        public IReadOnlyList<TradeOffer> Open => [.. Offers.Where(o => o.IsOpen)];
+        public IReadOnlyList<TradeOffer> Open()
+        {
+            return [.. Offers.Where(o => o.IsOpen)];
+        }
     }
 }

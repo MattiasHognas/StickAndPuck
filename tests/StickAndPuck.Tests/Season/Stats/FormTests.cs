@@ -413,9 +413,10 @@ namespace StickAndPuck.Tests.Season.Stats
                 ReplaySetup.Of(setup),
                 ReplayJsonContext.Default.ReplaySetup
             );
-            ReplaySetup read =
-                JsonSerializer.Deserialize(json, ReplayJsonContext.Default.ReplaySetup)
-                ?? throw new InvalidOperationException("replay setup did not read");
+            ReplaySetup read = JsonSerializer.Deserialize(
+                json,
+                ReplayJsonContext.Default.ReplaySetup
+            ) ?? throw new InvalidOperationException("replay setup did not read");
             MatchSetup rebuilt = read.ToSetup(clubs);
             Check(
                 string.Equals(
@@ -425,11 +426,10 @@ namespace StickAndPuck.Tests.Season.Stats
                 ),
                 "the replay rebuilds the clubs with the same form"
             );
-            ReplaySetup old =
-                JsonSerializer.Deserialize(
-                    json.Replace("\"form\":", "\"unused\":", StringComparison.Ordinal),
-                    ReplayJsonContext.Default.ReplaySetup
-                ) ?? throw new InvalidOperationException("old replay setup did not read");
+            ReplaySetup old = JsonSerializer.Deserialize(
+                json.Replace("\"form\":", "\"unused\":", StringComparison.Ordinal),
+                ReplayJsonContext.Default.ReplaySetup
+            ) ?? throw new InvalidOperationException("old replay setup did not read");
             Check(old.Form.Count == 0, "an older replay without form reads with none");
         }
 

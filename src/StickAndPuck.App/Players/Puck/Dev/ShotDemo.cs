@@ -20,9 +20,9 @@ namespace StickAndPuck.App.Players.Puck.Dev
         /// <summary>Adds the shooter.</summary>
         public static void Setup(World world)
         {
-            PlayerData data =
-                world.Setup.Home.Roster.FirstOrDefault(p => p.Position != PlayingPosition.G)
-                ?? new PlayerData { Position = PlayingPosition.C };
+            PlayerData data = world.Setup.Home.Roster.FirstOrDefault(p =>
+                p.Position != PlayingPosition.G
+            ) ?? new PlayerData { Position = PlayingPosition.C };
             ShotDemo d = new()
             {
                 shooter = world.AddPlayer(Side.Home, data, Vector3.Zero),

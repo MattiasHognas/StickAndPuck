@@ -146,7 +146,7 @@ namespace StickAndPuck.Tests.Lines
             );
             RuleSet custom = RuleChoice.Of(RulePreset.Arcade).With(row, "Strict").Resolve();
             Check(
-                RuleRows.Shown.Contains(row)
+                RuleRows.Shown().Contains(row)
                     && custom is { TooManyMen: TooManyMenCall.Strict, Custom: true },
                 "too many men is a rule on the rules page that can be turned on for Arcade"
             );
