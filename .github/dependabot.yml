@@ -10,8 +10,9 @@ updates:
       # CSharpier.MsBuild (build) and the csharpier tool must stay on the same version.
       csharpier:
         patterns: ["CSharpier*", "csharpier"]
+      # Microsoft.Net.Compilers.Toolset must stay at or above Microsoft.CodeAnalysis.CSharp (CS9057).
       analyzers:
-        patterns: ["Meziantou.Analyzer", "SonarAnalyzer.CSharp", "Microsoft.CodeAnalysis*"]
+        patterns: ["Meziantou.Analyzer", "SonarAnalyzer.CSharp", "Microsoft.CodeAnalysis*", "Microsoft.Net.Compilers*"]
       nuget:
         patterns: ["*"]
 

@@ -5,7 +5,7 @@ using K = StickAndPuck.App.Core.Text.Keys;
 namespace StickAndPuck.App.Screens
 {
     /// <summary>A new arcade run where the first loss ends it.</summary>
-    internal sealed class ArcadeSuddenDeathMode : ArcadeMode
+    public sealed class ArcadeSuddenDeathMode : ArcadeMode
     {
         /// <inheritdoc/>
         public override string Title => Text.Get(K.ArcadeSuddenDeath);

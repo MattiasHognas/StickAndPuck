@@ -5,7 +5,7 @@ using K = StickAndPuck.App.Core.Text.Keys;
 namespace StickAndPuck.App.Screens
 {
     /// <summary>Continues the saved arcade run; shown only when there is one still going.</summary>
-    internal sealed class ArcadeContinueMode : ArcadeMode
+    public sealed class ArcadeContinueMode : ArcadeMode
     {
         /// <inheritdoc/>
         public override string Title => Text.Get(K.ArcadeContinue);

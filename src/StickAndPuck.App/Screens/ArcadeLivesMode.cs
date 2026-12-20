@@ -5,7 +5,7 @@ using K = StickAndPuck.App.Core.Text.Keys;
 namespace StickAndPuck.App.Screens
 {
     /// <summary>A new arcade run with three lives.</summary>
-    internal sealed class ArcadeLivesMode : ArcadeMode
+    public sealed class ArcadeLivesMode : ArcadeMode
     {
         /// <inheritdoc/>
         public override string Title => Text.Get(K.ArcadeThreeLives);
