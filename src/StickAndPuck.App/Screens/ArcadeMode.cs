@@ -8,7 +8,7 @@ namespace StickAndPuck.App.Screens
     /// with three lives or sudden death (pick a club), or continue the saved run. Each game's result is
     /// recorded and saved by the ArcadeSystem; the results screen offers the next game while the
     /// run lasts.</summary>
-    internal abstract class ArcadeMode : IGameMode
+    public abstract class ArcadeMode : IGameMode
     {
         private bool begun;
 
