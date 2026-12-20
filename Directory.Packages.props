@@ -3,7 +3,7 @@
     <!-- Keep the build formatter in sync with CSharpier in dotnet-tools.json. -->
     <PackageReference Include="CSharpier.MsBuild" Version="1.4.2" PrivateAssets="all" />
     <!-- Analyzers applied to every project (PrivateAssets=all: analyzer-only, not a runtime dep). -->
-    <PackageReference Include="Meziantou.Analyzer" Version="3.0.355" PrivateAssets="all" />
+    <PackageReference Include="Meziantou.Analyzer" Version="3.0.359" PrivateAssets="all" />
     <PackageReference Include="SonarAnalyzer.CSharp" Version="10.38.0.16364" PrivateAssets="all" />
   </ItemGroup>
 </Project>
